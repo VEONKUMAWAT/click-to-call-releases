@@ -452,7 +452,13 @@
           <a id="link-macos" class="btn btn-primary btn-block" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-macOS-Universal.zip">
             Download for macOS
           </a>
-          <div class="dl-tip">Unzip &amp; drag to <code>Applications</code>. First launch: right-click → Open (or Settings → Privacy → Open Anyway). Allow Accessibility once.</div>
+          <div class="dl-tip">
+            <div style="font-weight:700;color:#e2e8f0;margin-bottom:4px;">First-Time Open (1-time macOS Gatekeeper):</div>
+            <div style="margin-bottom:4px;">1. Unzip &amp; drag to <code>Applications</code>, then open once (click <strong>OK</strong> if blocked).</div>
+            <div style="margin-bottom:4px;">2. <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> → Touch ID / password → <strong>Open</strong>.</div>
+            <div style="margin-bottom:5px;">3. Allow <strong>Accessibility</strong> once for click-to-dial.</div>
+            <button type="button" id="btnCopyMacFix" class="btn btn-sm" style="width:100%;font-size:11.5px;padding:6px 8px;">📋 Copy Terminal 1-Line Fix</button>
+          </div>
         </article>
 
         <article class="dl-card" id="card-windows">
@@ -595,6 +601,20 @@
       }
 
       const os = detectOS();
+      const copyBtn = $('btnCopyMacFix');
+      if (copyBtn) {
+        const fixCmd = 'xattr -dr com.apple.quarantine /Applications/ClickToCall.app && open /Applications/ClickToCall.app';
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fixCmd).then(() => {
+              copyBtn.textContent = '✅ Copied! Paste in Terminal';
+              setTimeout(() => { copyBtn.textContent = '📋 Copy Terminal 1-Line Fix'; }, 2400);
+            }).catch(() => prompt('Copy & run in Terminal:', fixCmd));
+          } else {
+            prompt('Copy & run in Terminal:', fixCmd);
+          }
+        });
+      }
       const labels = {
         macos: '⬇ Download for macOS',
         windows: '⬇ Download for Windows',
