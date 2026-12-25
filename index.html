@@ -2,686 +2,248 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClickToCall — Local-First Auto-Dialer &amp; Sales Studio</title>
-  <meta name="description" content="Click any phone number on Mac or Windows to dial instantly on your Android phone. Local-first Wi-Fi &amp; Bluetooth, Call History &amp; Recordings popup, WhatsApp Studio, and cryptographically signed auto-updates." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClickToCall: call back every enquiry from your own SIM</title>
+  <meta name="description" content="For small offices that follow up enquiries by phone. Dial from your computer using your own Android phone and SIM, never miss a follow-up, and get a daily WhatsApp report. 14-day free trial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #070b14;
-      --bg-2: #0c1222;
-      --card: rgba(15, 23, 42, 0.78);
-      --card-solid: #0f172a;
-      --line: rgba(148, 163, 184, 0.16);
-      --line-strong: rgba(56, 189, 248, 0.38);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --blue: #3b82f6;
-      --indigo: #6366f1;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --r-sm: 6px;
-      --r-md: 10px;
-      --r-lg: 12px;
-      --max: 1120px;
+    :root { --ink:#0e2a47; --soft:#4a6078; --line:#d5dfe9; --bg:#fff; --tint:#eef4fa; --call:#0a7d4f; --call-d:#086540; --mark:#ffc83d; --chat:#e4f7d9; --r:10px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif; color:var(--ink); background:var(--bg); font-size:18px; line-height:1.55; }
+    a { color:inherit; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+    header { border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; gap:24px; min-height:66px; }
+    .brand { font-weight:800; font-size:22px; text-decoration:none; margin-right:auto; }
+    .nav a.l { text-decoration:none; color:var(--soft); font-size:16px; }
+    .nav a.l:hover { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:8px 22px; border-radius:var(--r); font:600 17px/1.2 Mukta,system-ui,sans-serif; text-decoration:none; border:1.5px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
+    .btn:hover { background:var(--tint); }
+    .btn.go { background:var(--call); border-color:var(--call); color:#fff; }
+    .btn.go:hover { background:var(--call-d); }
+    :focus-visible { outline:3px solid var(--mark); outline-offset:2px; }
+    h1 { font-weight:800; font-size:clamp(40px,6.4vw,68px); line-height:1.04; letter-spacing:-.025em; text-wrap:balance; }
+    h2 { font-weight:800; font-size:clamp(28px,3.6vw,40px); line-height:1.15; letter-spacing:-.015em; text-wrap:balance; }
+    h3 { font-weight:800; font-size:21px; line-height:1.3; }
+    .lead { font-size:20px; color:var(--soft); max-width:33em; }
+    section { padding:72px 0; }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; padding-top:64px; padding-bottom:76px; }
+    .hero .lead { margin:20px 0 28px; }
+    .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .fine { font-size:15.5px; color:var(--soft); margin-top:14px; }
+    .chat { background:var(--tint); border-radius:18px; padding:22px 18px 26px; }
+    .chat .who { font-weight:600; font-size:15px; color:var(--soft); margin-bottom:12px; }
+    .bubble { background:var(--chat); border-radius:12px 12px 2px 12px; padding:14px 16px 8px; font-size:16.5px; line-height:1.5; box-shadow:0 1px 1px rgba(14,42,71,.14); }
+    .bubble b { font-weight:800; }
+    .bubble time { display:block; text-align:right; font-size:13px; color:var(--soft); }
+    .tint { background:var(--tint); }
+    .calc { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+    .calc label { display:block; font-weight:600; font-size:16.5px; margin-top:16px; }
+    .calc input { width:100%; max-width:260px; font:600 20px Mukta,system-ui,sans-serif; color:var(--ink); padding:9px 13px; border:1.5px solid #9db0c3; border-radius:var(--r); background:#fff; margin-top:4px; display:block; }
+    .out { margin-bottom:10px; font-weight:800; font-size:clamp(44px,7vw,76px); line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:32px; counter-reset:s; list-style:none; }
+    .steps li { counter-increment:s; border-top:3px solid var(--ink); padding-top:14px; }
+    .steps h3::before { content:counter(s) ". "; }
+    .steps p, .board p, .faq p { color:var(--soft); }
+    .board { display:grid; grid-template-columns:.75fr 1.25fr; gap:48px; align-items:center; }
+    .board img { width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r); display:block; }
+    .board h2 { margin-bottom:14px; }
+    .ph { display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:end; margin-bottom:28px; }
+    .seg { display:inline-flex; border:1.5px solid var(--ink); border-radius:var(--r); overflow:hidden; background:#fff; }
+    .seg button { border:0; background:transparent; font:600 16px Mukta,system-ui,sans-serif; color:var(--ink); padding:10px 18px; min-height:44px; cursor:pointer; }
+    .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+    .plans { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .plan { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px 24px; display:flex; flex-direction:column; }
+    .plan.main { border:3px solid var(--ink); padding:24px 22px; }
+    .price { font-weight:800; font-size:44px; line-height:1.15; margin-top:6px; font-variant-numeric:tabular-nums; }
+    .price small { font-size:17px; font-weight:400; color:var(--soft); }
+    .plan ul { list-style:none; margin:16px 0 24px; flex:1; font-size:17px; }
+    .plan li { padding:7px 0; border-top:1px solid var(--line); }
+    .dls { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px; }
+    .dl { border:1px solid var(--line); border-radius:14px; padding:22px; }
+    .dl .fine { margin:4px 0 14px; }
+    .dl .btn { width:100%; }
+    .dl details { margin-top:12px; font-size:15.5px; color:var(--soft); }
+    .dl summary { cursor:pointer; font-weight:600; color:var(--ink); }
+    .dl ol { margin:8px 0 0 20px; }
+    .rules { border-left:6px solid var(--mark); padding:4px 0 4px 22px; max-width:780px; }
+    .rules p { margin-top:10px; color:var(--soft); }
+    .faq > * { max-width:780px; }
+    .faq details { border-top:1px solid var(--line); padding:16px 0; }
+    .faq summary { cursor:pointer; font-weight:600; font-size:19px; }
+    .faq p { margin-top:8px; }
+    footer { border-top:1px solid var(--line); padding:28px 0 44px; font-size:16px; color:var(--soft); }
+    footer .row { gap:22px; }
+    [hidden] { display:none !important; }
+    @media (max-width:860px) {
+      .hero,.calc,.board,.steps,.plans,.dls { grid-template-columns:minmax(0,1fr); }
+      .hero { gap:36px; padding-top:40px; padding-bottom:52px; } section { padding:52px 0; } .nav a.l { display:none; } .steps { gap:24px; }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background:
-        radial-gradient(900px 480px at 15% -10%, rgba(34, 211, 238, 0.13), transparent 60%),
-        radial-gradient(800px 460px at 88% 0%, rgba(99, 102, 241, 0.14), transparent 58%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      z-index: 0;
-    }
-
-    .wrap { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
-    a { color: inherit; text-decoration: none; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background: rgba(148, 163, 184, 0.12);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
-    .brand-icon {
-      width: 34px; height: 34px;
-      border-radius: 8px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, #06b6d4, #4f46e5);
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.28);
-      flex-shrink: 0;
-    }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-right { display: flex; align-items: center; gap: 10px; }
-    .ver-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.12);
-      color: #6ee7b7;
-      white-space: nowrap;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: var(--r-sm);
-      font-weight: 700;
-      font-size: 14px;
-      border: 1px solid var(--line);
-      background: rgba(30, 41, 59, 0.72);
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.42); background: rgba(30, 41, 59, 0.95); }
-    .btn-primary {
-      background: linear-gradient(135deg, #06b6d4, #2563eb);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.32);
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, #22d3ee, #3b82f6); }
-    .btn-sm { padding: 8px 13px; font-size: 13px; }
-    .btn-lg { padding: 13px 22px; font-size: 15px; }
-    .btn-block { width: 100%; }
-
-    /* Hero */
-    .hero { padding: 56px 0 42px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: center; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #67e8f9;
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      border-radius: 6px;
-      padding: 5px 10px;
-      margin-bottom: 18px;
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
-    h1 {
-      font-size: clamp(32px, 4.6vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      font-weight: 850;
-      margin-bottom: 16px;
-    }
-    .grad {
-      background: linear-gradient(120deg, #22d3ee, #60a5fa 45%, #a78bfa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-sub { font-size: 16.5px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 13px;
-      color: var(--muted);
-      align-items: center;
-    }
-    .meta-strip strong { color: var(--text); font-weight: 650; }
-
-    /* Mockup Preview */
-    .mockup {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.96));
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-lg);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      overflow: hidden;
-    }
-    .mock-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(15, 23, 42, 0.85);
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .lights { display: flex; gap: 6px; }
-    .lights i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-    .lights .r { background: #ef4444; }
-    .lights .y { background: #f59e0b; }
-    .lights .g { background: #10b981; }
-    .mock-body { padding: 16px; display: grid; gap: 12px; }
-    .mock-chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.28);
-    }
-    .mock-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 12px; border-radius: 8px;
-      background: rgba(30, 41, 59, 0.55); border: 1px solid var(--line);
-    }
-    .mock-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 14px; }
-    .mock-small { font-size: 11.5px; color: var(--muted); }
-    .mock-actions { display: flex; gap: 6px; }
-    .pill-btn {
-      font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 5px;
-      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;
-    }
-    .pill-info {
-      background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.45); color: #93c5fd;
-    }
-    .mock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .mock-kpi {
-      background: rgba(30, 41, 59, 0.42); border: 1px solid var(--line);
-      border-radius: 8px; padding: 9px 10px;
-    }
-    .mock-kpi .k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .mock-kpi .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
-
-    /* Sections */
-    section { padding: 44px 0; }
-    .sec-head { margin-bottom: 24px; max-width: 680px; }
-    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.025em; margin-bottom: 8px; }
-    .sec-head p { color: var(--muted); font-size: 15px; }
-
-    /* Downloads */
-    .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .dl-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .dl-card:hover { border-color: rgba(56, 189, 248, 0.42); transform: translateY(-2px); }
-    .dl-card.featured {
-      border-color: var(--line-strong);
-      background: linear-gradient(180deg, rgba(14, 116, 144, 0.16), rgba(15, 23, 42, 0.88));
-      box-shadow: 0 12px 32px rgba(6, 182, 212, 0.12);
-    }
-    .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .dl-ico {
-      width: 38px; height: 38px; border-radius: 8px;
-      display: grid; place-items: center;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.24);
-      font-size: 18px;
-    }
-    .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
-      background: rgba(148, 163, 184, 0.14); color: #cbd5e1;
-      border: 1px solid var(--line);
-    }
-    .badge-hot { background: rgba(34, 211, 238, 0.14); color: #67e8f9; border-color: rgba(34, 211, 238, 0.35); }
-    .dl-title { font-size: 18px; font-weight: 800; letter-spacing: -0.015em; }
-    .dl-sub { font-size: 13px; color: var(--muted); }
-    .dl-stats { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; display: flex; justify-content: space-between; gap: 8px; }
-    .dl-tip { font-size: 11.5px; color: var(--muted); background: rgba(7, 11, 20, 0.55); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; line-height: 1.4; margin-top: auto; }
-
-    /* Release notes bar */
-    .notes-box {
-      margin-top: 16px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .notes-box strong { color: var(--text); }
-
-    /* Features */
-    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .feat {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 18px;
-    }
-    .feat h3 { font-size: 15.5px; font-weight: 750; margin: 10px 0 6px; }
-    .feat p { font-size: 13.5px; color: var(--muted); }
-    .feat-ico { font-size: 20px; }
-
-    /* Steps */
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .step {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      padding: 18px;
-    }
-    .step-num {
-      width: 28px; height: 28px; border-radius: 6px;
-      display: grid; place-items: center;
-      background: rgba(34, 211, 238, 0.14); color: #67e8f9;
-      font-weight: 800; font-size: 13px; margin-bottom: 10px;
-      border: 1px solid rgba(34, 211, 238, 0.3);
-    }
-    .step h3 { font-size: 15px; margin-bottom: 6px; }
-    .step p { font-size: 13px; color: var(--muted); }
-
-    /* Trust */
-    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .trust {
-      background: rgba(16, 185, 129, 0.06);
-      border: 1px solid rgba(16, 185, 129, 0.22);
-      border-radius: var(--r-md);
-      padding: 16px;
-    }
-    .trust strong { display: block; font-size: 14px; margin-bottom: 4px; color: #a7f3d0; }
-    .trust span { font-size: 12.5px; color: var(--muted); }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      margin-top: 32px;
-      padding: 26px 0 38px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-links a:hover { color: var(--text); }
-
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; padding-top: 36px; }
-      .dl-grid, .feat-grid, .steps-grid { grid-template-columns: 1fr; }
-      .trust-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-    @media (max-width: 520px) {
-      .trust-grid { grid-template-columns: 1fr; }
-      .ver-pill { display: none; }
-      .hero-sub { font-size: 15px; }
-    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        </span>
-        <span>ClickToCall</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#downloads">Downloads</a>
-        <a href="#features">Features</a>
-        <a href="#setup">Setup</a>
-        <a href="#security">Security</a>
-      </nav>
-      <div class="nav-right">
-        <span class="ver-pill" id="navVersion">Latest</span>
-        <a href="#downloads" class="btn btn-primary btn-sm">Download</a>
+  <header><div class="wrap nav">
+    <a class="brand" href="#top">ClickToCall</a>
+    <a class="l" href="#how">How it works</a><a class="l" href="#price">Price</a><a class="l" href="#faq">Questions</a>
+    <a class="btn go" href="#download">Start free trial</a>
+  </div></header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <h1>Call back every enquiry. See it in one report.</h1>
+        <p class="lead">Your staff click a number on the computer and their own phone dials it. ClickToCall reminds them who to call next, and prepares a WhatsApp report for you at the end of the day.</p>
+        <div class="row">
+          <a class="btn go" href="#download">Start 14-day free trial</a>
+          <a class="btn" data-wa="Hello, please show me ClickToCall. I have ___ people who make calls." hidden>Ask on WhatsApp</a>
+        </div>
+        <p class="fine">Uses your own SIM, so there are no per-minute charges from us. No card needed.</p>
+      </div>
+      <div class="chat" aria-label="Example of a daily report">
+        <div class="who">Example report on the owner's WhatsApp</div>
+        <div class="bubble">
+          <b>Call report: Pooja</b><br />Sharma Properties, Fri, 25 Dec<br /><br />
+          Calls made: 51<br />Spoke to: 30 (59%)<br />Talk time: 1 hr 19 min<br />Interested: 7<br />Follow-ups set: 9<br />Follow-ups late: 0<br /><br />
+          <b>Interested today</b><br />1. Anita Verma (site visit on Sunday)<br />2. Mahesh Gupta (asked for price list)
+          <time>7:02 pm</time>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main class="wrap">
-    <!-- Hero -->
-    <section class="hero">
+    <section class="tint"><div class="wrap calc">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Local-First • Zero Monthly Cloud Fees</div>
-        <h1>Click any number on your laptop. <span class="grad">Call from your phone instantly.</span></h1>
-        <p class="hero-sub">
-          Ultra-light native companion for macOS, Windows, and Android. Dial from CRM, Excel, PDFs, or WhatsApp — with live call history &amp; recording info popups, auto-dialer queue, and signed auto-updates.
-        </p>
-        <div class="cta-row">
-          <a id="primaryCta" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest" class="btn btn-primary btn-lg">
-            ⬇ Download ClickToCall
-          </a>
-          <a href="#downloads" class="btn btn-lg">All Platforms</a>
-        </div>
-        <div class="meta-strip">
-          <span>Version: <strong id="heroVersion">Checking latest…</strong></span>
-          <span>Released: <strong id="heroDate">—</strong></span>
-          <span>Downloads: <strong id="heroDownloads">—</strong></span>
-        </div>
+        <h2>What do missed call-backs cost you?</h2>
+        <label for="cEnq">Enquiries in a month</label><input id="cEnq" inputmode="numeric" value="100" />
+        <label for="cMiss">Out of 100, how many does nobody call back?</label><input id="cMiss" inputmode="numeric" value="20" />
+        <label for="cWin">Out of 100 you do call, how many buy?</label><input id="cWin" inputmode="numeric" value="5" />
+        <label for="cVal">Your profit on one sale (₹)</label><input id="cVal" inputmode="numeric" value="5000" />
       </div>
+      <div aria-live="polite">
+        <div class="out" id="cOut">₹5,000</div>
+        <p class="lead">possible profit left behind each month, using your numbers. It is an estimate: it assumes the missed people would buy as often as the ones you call.</p>
+      </div>
+    </div></section>
 
-      <div class="mockup" aria-label="ClickToCall preview">
-        <div class="mock-bar">
-          <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
-          <span>ClickToCall Studio</span>
-          <span class="mock-chip">● Wi-Fi Paired</span>
-        </div>
-        <div class="mock-body">
-          <div class="mock-grid">
-            <div class="mock-kpi"><div class="k">App Size</div><div class="v">~1.7 MB</div></div>
-            <div class="mock-kpi"><div class="k">Android APK</div><div class="v">481 KB</div></div>
-            <div class="mock-kpi"><div class="k">Auto-Update</div><div class="v" style="color:#34d399;">Signed</div></div>
-          </div>
-          <div class="mock-row">
-            <div>
-              <div class="mock-num">+91 98290 •••••</div>
-              <div class="mock-small">3 previous calls • 1 recording synced from phone</div>
-            </div>
-            <div class="mock-actions">
-              <span class="pill-btn pill-info">ℹ Info</span>
-              <span class="pill-btn">📞 Call</span>
-            </div>
-          </div>
-          <div class="mock-row">
-            <div>
-              <div class="mock-num">QR Pairing Ready</div>
-              <div class="mock-small">Private local Wi-Fi + Bluetooth offline fallback</div>
-            </div>
-            <span class="badge badge-hot">100% Private</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="how"><div class="wrap">
+      <h2>Working in one sitting</h2>
+      <ol class="steps">
+        <li><h3>Install on computer and phone</h3><p>Windows or Mac, plus an Android phone. Scan one QR code to join them over Wi-Fi or Bluetooth.</p></li>
+        <li><h3>Add your enquiries</h3><p>Paste from Excel or drop a CSV file. Repeat numbers are removed for you.</p></li>
+        <li><h3>Press start</h3><p>The phone dials one person after another. After each call, press one key to save the result and the next call date.</p></li>
+      </ol>
+    </div></section>
 
-    <!-- Downloads -->
-    <section id="downloads">
-      <div class="sec-head">
-        <h2>Download ClickToCall</h2>
-        <p>Buttons below automatically pull the latest cryptographically signed release straight from GitHub Releases — no app store account required.</p>
+    <section class="tint"><div class="wrap board">
+      <div>
+        <h2>Know who called, and who forgot</h2>
+        <p>Your callers send their report on WhatsApp. Paste the messages into Team Board and see everyone side by side, for a day, a week or a month.</p>
+        <p style="margin-top:12px;">Red numbers are follow-ups that are already late.</p>
       </div>
+      <img src="data:image/webp;base64,UklGRgxeAABXRUJQVlA4IABeAACwpQGdASpyA1ECPm02l0kkIqIiIlIZOIANiWlu/EFViLwB+7C6drS71IcRPyHLns6enj/LbwHzAfrx+nPu+/i77xv2V9gD9sfWE9Zb9wvYK/if9m9a3/y/uT8Q3+R/4fpS6sR4z/p39j/ZT+qehH9I/tf9g/aj+2+kv4h8s/aP7J/j/9D/gP2m+Fv+z8J3nv8v+uPqV/G/r792/sv7i/3L93Phb/Lf2z9qv8f6R/l/7N/mP7n+LH7VfYL+S/yv/Ef2H/Ff9n/Dfur7jP9J23Wl/6X/if6f2BfVz5n/mv7x++H+L9wj1T/Nf339w/3/+SvzL+x/6j+8/k59gP8f/pP+r/uv7yf3z////L7W/yngffkP9X+0HwBfzH+x/8z/Ff6n93PpO/jf+3/lv97+23to/MP8n/5f8r/rPkG/l39c/5f+E/1P/3/2X/////30f//3ZfvP///ds/bX//iKw3p3p0yRJfIkvkSXyJL5El8iS+RJfIkvkSXyJL5El8iS+RIiTqcntq6mBuh8TN55JqTUSxih5dRC6ZyKBtj37WvOkm0q48xl2mnQQqiAdBCqIB0EKogHQQqiAdBCqIEpDSNAlpu/fUHemX4Bp2atJt+so0Zp+AIoZmVF6OQtKozbUUqjNtRSqM21FKozbUUqjQ3u/SEfCBgcgNmvTt/XzssdOUcil3mrxEQFX5Fr4VWRiLKCUa1HyzylPF4bqPI7qTOPpqhOtI3fRCiG0isWNBvo9CttCriw/nTyFPDmsBofkEQR4rrC+Ce3lkpxYHsJ1O8QuYeFwQXb1OJkDaTRcIRqR35JW8UYzrpvhqYmg3gaHqYJuCnjxe+B5sqAHCwhPmXn/OJnbqvZVOToipKoMA0EOPXYvs58nfWiNBwv8Y3XEjhU43lSj7JZWiChTqljSKXQ9uR0tdVzLkv0NNfwSuV1yGbkVrNqkL/ZvwbxlccOD4zxifd+0MLpGoWLkZ0lkughVEA6CFUgqBKHr0NOTS/M8+NgdyRzdTOG4BIYdOu7AlWg7Vib4u6HxtqKVRm2opVHyRoi+wCMmGsaK/s21P+zZ4Hu2fe2QwaYxSckUIwjZ5SyxkqUIo7qM0gLyJfRGB8Q2SuLEQIB0EKogHQQqiAdBCr5UpVjjGpsLGBo6vhXtahrG/dsg2tnDKgeuRP7fEqLeMneswgnbk/Q055837Dfy/4r6/cSCVU5efx/xuTgLTX+fBNGvuBjwzy+T00MihPKtls/kD/+AD+HEQiWx/hMUZ0O4lc7b72261bO0hBgB0EKogHQQqiAdBCqIocGZGLx8GQ/O42G3v/R3MnciNMzZly7ECnLIWOG/tplkwoAOghVEA6CFUQDoIYTzdQnxESenMx1X4ifv/7IkvkSXr9L5El8iS+RJfIkvkSXyJLXooGGkeEICvMmw3QCm+PbkrQB6znHvGLPn2HZ31xp3Sdlr+I9YSZytaEPVChfm+pa0EaT7dbC/JX2qCm9oKtC2plLI5mOpuC0OUEvcGb3TjERJ6czHU4gxEgW5WlwBoXrIqmSa9ed21/BIDPsyKuLuKXT7LTlyDxyAKGwzz5p47rmePQODYAey9yVzPAmp1244y2jN9EnzK4xelSl1CsHBWKO+nGsqkbfFq31i/bhk873EJM805Se86d5/vIqrVnOHRSdYw3x1WuWG24nG2H907yRpwuhtdchQPF+BjZF7efqo494BITX2RJs9Hdj/0ioIxNgj7YUBwTKB2kyls0kEI+jk48i3OfwfnClnz9u8W2JYFEX2b3M5ySiv8iws+WE55+Fna6Q3eFnG4SxTrkLYIMn3u9lA7dFcqsQDwHzb8yBs1bnjBmwA7ryfSU63AXXZ/e6yyxSwjnJ9jfUl0EKpAup2qijNtRSqNLKilUZtqKVZFodpRAOghVEA6gE46YvqKVRm2opVGbailUZtqKVRm2opVGbaiorIc4FZ9qogHQQqiAdBCqIB0EKogHQQqiAdBAg4JSZrcThO/duZv3iCyTknJOSck5JyTknJOSck5JyTknJOSck5JyTknJOScktkftlN3OLzgudyQ0UrarcUtjUI26K7y9/vhe+76XNy5jBMeltcjbeoF7lOWw592WLLFliyxZYssWXV5moJbKM0zZ+YHpwcnHb9yVgEPBqNMrGiymxrv65gMpzpJA42UP9Fwj1Xbv7FmGYECoeAS41llUQCkFmz940Qz8Nl9S9W5vM+7cXEOv+jWYme9k/TKnC9xunlDDqxdOghVEA6CFUQDoIVe/XeozxmS9IJtSd6hbKvheFAY3cRWS6XHJ7f8BYljVsP4JMItG0shQqhQxnjcg6+se3DXYrfrxZDQxYO0wlADMw7iTVOGaG9Pu5Lwksj3mhbBrgOlxuFD93Nqc7Az7VRAOghVEA6CFUQDoI/VhiXwrS9YikIEQDpOctEcRm2opVGbailUZtqKVRm+EK3+/H6dlaZlmTrzWYuvhjRu6N5s70ek/PbtiJSx2vDvnibRQqGOhw6OZxaEoNCP8q7WZ7XTTclBPtRjnrKICqmkcKfB+60boj0v+22upR7TB5VP1++1usRPUpQyDL2O3GWsxmkZRuT7r7mAnkLHeow8LaE7zkyW/1ed12HXJ7fJLY7HZ6+K2vhTlKlkQx1SBwquEmbjzqw1XHXRpHrxeXgRyC5auBSPUkNZWkCp5AdKlK6bIbsM8JrmXJ6fvs/ARtgX7+5gVWvaPIIpbPyTrqtUCBwxW1Ckgka9wxmIXYd2FESpIQDNYWW0MfNALnvu+daHGxT3Gvt7N9wLH4Kcvy/fkUiBz9+cAmdfHstkWBiY0ltpGZZawg0H/L5Mr5NNEzVaBVAnOZQj8IFbl4n6hnzy6Myu1KYLAIbUf4l9/ep/6EYcPdsem9fpevQiHl+I9cPdq/KWYJ3X1A7d5jp0Hccu+B7S2JWXgkyeGGsABQ6LjpDVNdPwyOBut47SWPoZxSp7X0ABIix6uAA+kdELSKv5bl+YePIp0IhjmF/s+DtriqabfMXen1pSzT8J2z8cs/6slIOl+hsL60PSYiDnyynl9Z5vWd2+iL7OqjMaYvRXAzQkLSqLyCVQggqKQxLU2qTpq408hpW7pj7VLpgs5XSnZcjIXXZ8OtLKvAzWNdVFiDiEvgO65SPX4wuO8a27ytiGkbKBYWzmhE7mLUY8lEAXwYsVEA6CBUvZB8j5G1Np4/dI8hIkvXc3r9L6Q1w92yO46+tkSXyJL5El8iS+PPHFJXKGnr176GBTfbwljqVshz6c5jcuB5mABDU7GcTJib1WUyykr4/C19Dnqrc91tksRe9nrnANwf55sQWK6KFV7DHkt/Scwy8B5ToshmUUih1FPw7YtDf8yeEWDBZdml/+hlohkRr/AQUQ1s/obMm8yqFdBAif2gQeUxWm4vUUqi6yujG7iq3pmeHVOcHa18TJxPt2rPWCt9+x9wen5fIAjvu2RGvPdsiS+RGvPbOZWHAJLXxSsFtPN6tbNc6qaP1cs54prOns01KrZaO4GsEp0OeJebRMEbwUQSPvfyinDpQcqk5jKEsBYb4adBAhlu0h9RSqLw+Yy9WUsFHks9vd0uCdRiRGdmJFBdh783PfQJpXK2mZv8TGT5zPotzSPyu6TF7B9VOtaeTr3kCU7s9+dpW2mvqUwolD0dDv4xa8TT4N7uc/C7ufG35ZPvOdoAtowDFcYAlUZkAkoATS9iHhQAdAj19ktR9YpmpBXJue9uql275YUSVJ6ah+l8iS+RJfIkvkRPKJL5El8eeHX5gD4A5Rdjd1+CNw1aHDHoZs/ZfpKVDlBnpwsVbizj6mE5rTe4dKdNqTgVBF5fb5PTGEHfrVp/2UOu78MlZC72hKdO5jMP/ILKAIB/IbqdLoJKcuy1mj86E4xfSHGck1GFXkqbf4hNvEvOVDeT/GMSk50IIgqkgUZs63VDC96+GzOMvG2nhlpPxG1qMGfLtbAeFWWHGxqDyVGgrjR+Q1XZHdf7L5BlGt62b0u2Hw3bUe73kEK8j6WZXvmJlExG14ttF3VkxjXDk18SxD81T5B5Acqe5nOa2LM5HVS7a/XtN7dqJwkbFIDYKqHzZV/O5CzrB7ZtqKU1S+gGUTwR+FP6Dy1wfUKJL49N8iSpkO3iVFv97s+3fdq7m+RJfIkvhmKNKC1+J2mu3fdgqcyYQmklEA6CFUQDoIVRAOghVEA6CFUQDoRTjXgE2XzWm7cxkNTLXHcPk+Rz/lKwhgBv72dzAXAQAJ618IAEy0fd8f95m7boF8ebboZMhIi8WRi1WRjYCIurzbG4kxrbgjduMVFmki9k8Dqc0CQEoB4A6CFUQDoIVRAOghVEA6CFURQ3L9Y91nWpXhwJoq3JNTD1HNyiNHWopVGbailUZtqKVRm2opVGbcZaYRO3G+R3py5JfIkvkSXyJL5El8iS+RJfIkvkSXyJL5El7677OcFit81t7gpeIk9OZjqvz3BS8RJ6czHVfnuCl4iT05mOq/PcFLxEnpzMdV+e4KXh9FwAAP6wsoq6mey7yO9CsOaMDdVAigAAAXIq/siwwJ2wHAotyVheSukLpUGnZU6gzMGdCeSgYtxnoeqUJvWM99u707yT1mPnA5KiwAVu6hbA5r10ocXv+tr1nwPdlqVlhb6Hmob6X/wZidguzt9h95WvZsNvTz3yqa4QqeGInKWmT4Mvo9hAR/9sAz1up/ChQhzcgLAFNNX6e92EicFqUyQhvQLF121XH6SyCncmpcKOM8YizzS9BZ98QCrH8zjdTSgy7b/55TLMItjeOmx/ixznTCGoqlEjav7QzHoCiOhmhdaLw6rkfiaBFrrCpGzbmETBY90pblvFZs+EQ4soIsPWlktsGBaQNECAJeOJnGzxaXy/enDzUzbXxjwSwFHxtxAlyKGnjR6sk6FFUxqKEonUAnOrHA/pkHoF2Dit59lxHMBI4WIcrzt3DZ44Agxj+hQNjRCQ+lshfUwsEepafrT+lv9KMYIB8mZJo+uNdrWDiAIuph3sJPeQ25GEHKKMhVfSEO1NNJo4mlSDrN1PuywLDMAAAF1S0hkyMkn/uO4obIpgH9+yKv6RENicvdIJV8Mv/qI/0bXnxG0J3ug+dpP68feuiyS+Y5maaDjUGimLkVd3glgK3+0qkgWYswwzdTPCVxuj56+dhyDtynAoT1cEPS7ER/2jUbD5OhcOH+5nzo+rrsWHq+bXgxtPLrr5HObaM19t2gecs1outzvVUCMmai1+tfGZXLNBpz+BQ5mLdoebGBo1YFovP6el6glg5LPwUIqbYN0CjVvxCk+6BHRSX/Nk0dGcpkZTFFxNOa7UeVExXW0E+1w6wyg+q7+MDM6DV8rZn68RotfvyjDHXQAJUPhmQqXmFCs/srBJlaZqKtzQXlNBQ31qlP3fNwNT6F/jnBkT35iQK9/WRxR5+N7UA72dn8rb//QIYTloflVACiI++pwc0MnGQy/HkOB41DnS4QkYLp+wum+/fq1mwjnFvZIAAACdE2IHI9RMap1FwhJJjL5c9Zb+G1UU+8r3YU+p5Z/pcEasq6OLxjikv1i9dH9J2JWa5KUDDJ0OALO+hUn6LpXNVbVNPl1ytN9KKswETK0T8oEtBYL90/wjVjW2WwA7o8l9eVkAeaZ+xFE2LEK7EWxLzRUNqqlgVR93l2jY0MWOWwf5R+mJ630LhvMIRTjJdWrShG33FZz1CR8L3FLnAQTJh34bdtUEWEeMpV6CdXPpeJ3xWxqxN3cug8UrufOWJSXubYPeUWOJCGKKPZYbGEHoxeBSnjV1DCyzzHRY/X/aQKeYmTiArnq5M197PFWB5Li9ry1C5NLCwszrX2ek/rTIMweITeBHZU3JVu0MwhQ/jAKimFt5/uXVu/NW4JvodAOoifPHTzbZwfFvh76PFeSSfy7gxEPycpcj+xa0FkI5wlQpPGzfZYiD8hs7D+ampTs81lNKtzrs6ue4IeHLviP94hWZg5KXInMKHKHPjdJm7JBzjBGRuPF/GwieshH+SqqVosQ6Far7hzxDezfl4rY8cqLAc5ABQFQvwow5FRiYJuvLquzpetn6WdouxtXYcSg7EZAlBDIWwDJGz4VpUKxpi5/1FC41D9yZsprX8Vj7KwCIZG9CGgljzd1IW2FSfIbhzrTlJwzVsfX2OJ0DAgomqleF64n10UGZqDe6gQsX13r6rHx+d149Gl+0cNXrvcw06eJBP/ld7aawviLQRiAsHtFgHMvhdLVUVJpVqC2D0Nz5yF9MLQd5747NPhF6Cxnm+HlayRA3QWFP3aQao2PlcessHL44r2VY1CeD9fAw8REWQ7z5t8xITp6lCnEYg3wfA8WXnru7yyReOq+7P2mYkJ/omPVULzVULE2QmJmpPbH9usoAlq0IuLpPeWQX0U9oqJ2P6Hsv5ZNa9QQn8nyaVzHjNsmHynjRi7EPuLPZy+usQGpeLTFeu4laG2znBXZoQz7CPsk9AVd5TTxKJQtXGY/dwvdB10j2KPKdNk88LuNaveD/gYsDEbwmR29ilOOGJxRiKU52AEp5BSN5KiPA2oo7y9/JuSoOapDoPtWANpU5Ek/e1tE0UEpRPrvpP/5zF6ZoIwT0qmB3G9TSU+tWJx1laJNYw+ONkGiW7MnSK137vA953PCkcqFLORHitnTRvykI5d5gdMU/1ClKrw6qULpB63aBMXPb9dk2di5lAXXFKJ0x+X6bZ8wy2o7bUB5zoMQLD2xV1cHAZuQnn8x7qdlIYg8ea/QuafANw7C82TxUmis+yCE0WoxMbAdE7KrWpNJecsC8Kw1oeg2q4uSIPxB9uRWLG7mQLkP1IGD3nPyx/B3K8EdZjlLpNPoFCBTe30U4eaGM/25bGhPr/+onRJBTtddHBQMg1oLGB5lIFNxqmpOAbHuF94IE/NdApkUC9bTukfiK8Boh2jEtpx2UquYAlfS6shNlwR8SMUtzl1RuMwlCqqFR67BK6IZnM7arEeypbOEB9FcHYXWi0ZCrQezf/yX8OJocZbOMGCK9wl16JZorspPBhi9qVJ0VfT7J6ARRcLrx4h88O3sZXoKWJJr2StJDG6F0U2SbPY8c1lTl5PWJLuRxV1L/by9bdfMTciPe/WWvNAKJSR2LUR+W09WcZMVywxgD3DWwIIuTLwGfKR3qzkrCtVUTEmkYtLb2Oc8VYJk517g1pF/2B7CVbcKuulORgePEdkGFtJsVHHgedGNYEhyATPZJfWrEyLgv13NU7MtJXcLjB499fwxjgDxubr+bdrhz3l2wWsiYqXJHyb5Cv7vlCb777JsINGKzcEt5OjcZ6U63aMmYcWIjMFlkdN2u1NuMheQl/ZtHqI59WfTTERKbpxbftNJ06WUMyzvUlST18LHqNb+fYJmf8tgQ/Jcu1Vh8OXD0zh/soPGhNoDPUGeG7d7vz1Sjjc5VQPQhIHy/Kow8GnVWTUFJtbBZjZ4OionditeD41Zmdt+4M8/NoaAt4hHHQS90gZkLHM68LTqd1KFixS2BOwbo4GXdd8A606kOJaLm3meCN0nutadIazKxT5uNGWYmx3jJDBXxjmCHxPaixx/Bj0/S1Cihk1H2I3ezgWMlIImtkQssDvpOy36ywnv0SWzfRmUEa9MhMyvTdufcUkUZEhy6WSpvJefA0toSfPQ3uc5SOC/2uNdJzOi8HDPQpwXSkoxRdax0wK12A9FgeGIK56vypZXqdQaUjuKWLx2XS0Y6GViZ/79gcsj2Ymt3I8NU8BPh2cruy3ygs1zUw5pVK4TxhAmlRDjrBWzvZ38XvDmV43DJL61Z2tW8DVNS7tG5ceqj/JBg+JrK52gsyBBlbRrONcxSCUSA2AIbLqH8YM4QgmvPLHjKgOH78FoNp1pEkmFlCsPvPmA8VhigOk6CwjhiI/7WSuxCFFGqvvSGt4qxvJBWS8B3OjWKLC5r8qrNqwDrdklKTzzrBDAnPK6PSnY9V3D5SlQJ/b0lOmBU1Gbtz3O/t4RlD4NHxpIJQ9S/EFPH75hpk4IfW47JEd80xMldP2efSKw7J40tbd2V/XVExdOwM409jSxTAfdlOEkPRzMudv2LF8IQZsPtRrWE/oRhEDrchrgc5oET01XHzYyo7SgZOta9tlrp/6v8gCrl5mNEYwUeFI+zm/L5t7V3Lfpi2oU0Ddxoplke/bxdYI6akDZIYq2F4SHx7KNCgl8Ka7EcfsYAACu4rKkEFeCouJ53fbHfggkY8oBQJRZSYq6PCNUiN66OFYvJz3ASY6/mE4iek0ZJnThBayHkFuiq0Wy27i5NIdboOo9mQZz/EI+Ff4/onkh7na+6WdSZAvgcfD8BnwJovGKpAmlFKOumHJrP/Hgn+Y40CM+Nti8wze06d9hAxO4eaNaht5SKllt+SNBMS7LHk9ZIsbOPHA8A8qKicTH94dCUZDsfn5Odt+PUl9Vj3dl68ejwNY/LZC1KbVlUVD23jZsFbiIVBY8hEKclRLRQu4UbvIoE+uDaqcPjZrlQgcpp5rArkUeMs3covyvQ4Io4lK/MX79+Jh4BoZQaI7b6A5FamCfPb7j8wMKhEm2N/NbWZwx+o6SxA/SuCspKDIEAQDGwNUVKbAM7Yxf2x46WgAZjpq3jNi7TyBdJchZ6nj36YwptxFtee6tW7aRlbztR2gjcSufvnScC2t7FLCfvuksR2eA/GVXAXWWOXd7AAAAAzlSwEogcA1FdEwyvvpSSorcAA0JKSuLM8kDVJzmyexSuWEWJJmGg/JXlRjmsAfsN9jqcLofpe5AKgR3aXDRlZWdiq20WTt+tS6LiFr8bAXX4bsOy96zNae82cTKWyhsmxLsEiuSEGRaAvCzaFUjOvvqS5uTGLR7AUntzY3D1VscbkJNKjKWNk5BUa00sbBFG9FaTnIjYzDVla1OOVjddpBWZ4SFhABj/rM95EDBWwvv6r54i9N2RzI4YD5iUnjYbDnobDW0clQfJxR3lY4V+r1sWBFqrFtJ043By5mMD2DAAAHFy/trX+XazsLvwaaSDcqi+Lxa0mG9vYUiwAo8OtFFp99tKLQK5eZkF71TWa9gDqkfWTZbD9BspgBy/MovcVwAcDAhH7pjh43EkCjDun6SxLLSSmEaUWjljoMfpwApeGeU54o8Sz4GBsmI5jnrPj7wLx31nuinO5TRAUcuFPZergSOq1d0GoqqPhiV4rHXLyA2P3hoMLmWegF4vxb//scKmuj/CQHrX/idH304Rn1JIqXSipauOdeqWa0mSHWils9dYA3m0ZbXO6EssL0m0WLldAPR0Dwxs7Vq4QmYlLP4p/P56yJDdCnJd+pHU2zy3O3D4mZwgC9UM1TaFEdcAseXt2Ephfs7A071sgm9oNwrDL5DKn620aXei4KzuTcJgUbfBX4c1tWSSOowj2NgEhPMgcV2Db9nDQGTEwooTCgcAp8kq/OmpCCweN82zRJ2KbCqLYEUmGl4N8sa4h4AsYFu7baykDkvHkR6SbpwbXSGaaNYdHS8mVRF09z+llkIQ/BT69AobcnQJ3Wb78FfXZysEmMNNS6wpRz+JqKUO62SRXYwmNSeYbqpR+ZE7B68iZBqPWQJ31nGjxOzJQHmS54xQZ2CH7A/nz0wztgafWcW627Ii/GrlmThoXEFXQOCgdLaLzZw4zYvPen/cKZPRpaJfIBHgMdFKrrDpApJxOwChfJFZvhVf0kJHiPOR1z1Wi3P73oYtEAbaZ5CULKxOmC8B3VJwaC6zlKHUKdRbD1hphjfyD+kdvDQ7tKVnAeXkhaGxgqhXKamERPIljfUEs6V4sOv2+PaXexPfqGOAXtfcpZQUWuP4ZwIcg29QVe5gMfe6B1++RF452eOPdYBmhuDezxeB7aZdy9BmxWi+f5oPRDbyuzme/feHnjdrpV0omZLKvYbvQfj1MM3P2rdIjUjb1f6JS1MydIb+UBGeoCIuFc589E6dfss6BfmyomhFaborb1h1TOvaTVBQx/+PKZVPoK57xvC3SPS1a9+wnT5nDC5f6FBwP5nljVF9se7elp2Y1BV1SiMJ/B6LcQfa10NVdokrybk5WvwmmImtfpUJukBDobHExX0geC/a76VC284iTyEb3db9gvW93RH0q6WqXt7Mt/t8ETJzA4yqRe8ymFm7TQ6RpfZ+/OPFRUJFKTrAvHyklsg5xiw9JyZGYJE5QPdh2JhlskrkEe2eIP/wzvdJNRzykNRsouLimoLTZreaN/67eprTYk1kXsoVCFWX/ZEXTHQHp22ulpUkn+i7iSEXYIWg3Y1I3twyFg1VtuTUv3OpH2tuWqnk6+uE2RfeT0uUXUt07Fqua3Hzsu53bOg9nLN2h2OKiQk5JJXfDA/5cj/TgQYxEncJMJghTapuUetBRbIjNcFjN4/fr3U3+Br0F46UsOkvHOAmvbfGe/LvJxAAsJ1s69eu5sx74k20LzAXrz7+HFyGiEgK2VeLndO7tCwtPfTb5T+bLGeDWwU4YgGOB7BVqAAAuKgzcWDHghKmi964gZ5ohXX2F7eGdhe3hnYWiAARaHKQST/k8CIcXmku2Qx7CpX//YpOpEWeVVsw1daGe6wgn0QKgMeKkdddLEwzLswq30nlTrIDbyHFZ4bwHTG3IEJ+Zt86YRDCiFWQyyOKGwbhIgTr5tS0aW+Dw8W7mCSrcS2FGhB3OLRDyI90xUTg5FYMHUBUodZDt94q1L5X9lQjL1ZoDwfkWieKF0gAMPgPaue8xEE/ALVtdoglVBJ2IzbxhkHhfyXh29yMQT22inBC0eF1TeBBoCzh0gtg7zIOlDc0rKfVxNWXg4IIjPEaPCqXCSauVwFcSWBZA4NRmmWno70uC9+V+AAnTtGzqp8skoC9NfeR9KzT94XX1BpI51INqMFx82AwflAZk0VQjAiI66yUfhzZKHHXYmH/SNq3uN1slBrbWd8ooKHbgGi8hm1imF4l7ZUDeEvW7kTzUJ0VBuH+gUDHanD3LX/d8TbaU8Xeh3ALKIBU+nWtLHM1Sf7PKSuZLmhta8s/vDmmGiE022k9g1Z2TNLMHHdMl9yeWY6M9QW3q5XWJO6+7actQsxTz1uDLw2eG/TOMU/TmbUbmhofcpezr2DCrTixCn4sna2y5dDcGlPh+qJWeGczAC+DOZNhW9KXwRAudnAsLOdpkbEs3CojsisbUvC9ooDjua50nOAd8fOeUnPpADLKB7agsE20YxBRxVZvURypJE1McGQn36L6dRTuoYVkl3r4WokFFOEANnqyxkMGSKrYVTfexYrb/dOnuITf7R6JQKm2g1UvjnQP+kcRRnc3fRx1KEC6Fyc9WjhZUqO+bojqTs3wZJJlCyAeZ0KSMKpFWxaVaLw5aptjWVqBmmC3P1mC6CO+qhbOIKHr3KiwluhNvbRT+hXk3qBtpZ41JL+rejTzqT7vBORoSfOiC8peybDRVUepUKXWcKoU4/3EdNVJhkAfImJNxTUAJQliG1epUNIxBpS/ltxusD2UlEv1DOS6kJZjB2+YzezIThaZWoOUbYKiyJuhyV+vsCO+Gyn766Y8j4YkLMlx388RXbgOxVrz61lheUVDNi2GBXoRHreO84mvTPIerRptlHJUNAERCj47etFAhbEiFbSchkcVdeChMaqj7tsEtrC3y50YtamuNv3dk0cjHedv+fN1FOWnfey0qRUqmaLKLEHFD7U4DsW8lJ0ZRzW7u8F3WKQDtY5u7V2j6QBD64Ds69FTXKIYDcUzuHZ4fTdTyoibhRlXF+9xonAstzjHxvDi6qR1B+c61+5/QUbXPO7HZsbu5WwnbNlP7hA4sEvthSFtjpuz4eiyvJNsDJepUNIeK8jVIHGz5lbFkHWrxX7nyKFqTpo0zB5gTS0Aky78Aok7hsKCFVXLDTb6ynj5Z92R4xk2GhCILoQyCnEoOMwkcLPTeE34PZatWOKBTx6Mkl1M0n63t1QERCa0eESk3oYgd7G1eKAmwDOSZxDP7CqPuSGgsWLBees27oEu1lJeh1bSxTbPWq+cKwsPqxPIhBw+Kwx6yWWs33c8/rVctE/lufQbtgekMDGEVaEWOCJRzGbzGKEujpkCEy90mUavAssHX9qBujRongbZCrC6rgtME0T1y+t6BTjPpvrTNdfVAWTUr8rL/k/Hbe+lZnZUfcYXPtOXEzNVBSm5OjRofk9APTqfQKXMj7SI5qDxU42J5JPYyLVXx3DbIyM5+Ty1768kjZajgO0SatCiKLcFxFH1cZDmOOaT/Ogwb3PNW1NALUg62wLj5vvBXo3D5ezRqwS+4TEHr7ET7GxHift5OhXP00V5kcKaVPQASBKVDTSderZH0GpWSw8/eJPFXStyNC2ih/Z1VhlBnzmUgNu19fbUJOhWyVXgD5z6ujL/nTs8kvjK7LtsF8Y2/9skxZRgzAVVY0cCsJDSeD1a/ICTYN3BSfD4JRS0gquO/MHerO55+6FqrQbHSj/KfV2jfTiUzjwqFQDSMCqwsZiRunxYMjRG6ZCxsjZ3P70sct5ghsSyYnWN8SF/CfCgDVHIOkuCiEzCZq0s8HB6aD9E2Q8lRv/7d1gYuHBnzv6DTpEaZfKf66jA3xjORI8NsbOGqSg2ozpzO3wAfVwgvlVkn/+AzkByeX0zcYVXKvOOrOXQJe3BGG3FmY6JekbbJHvRZY6bAS6kRU//+ATUqOd0OCaZ8JtqUKs80JOW1DTIvUgVyiapGmeK1pcgKuhgSxfTIzikMjkE9PwkDLSi0cjP7qPoTY+gEfOCNRnInzJNo01MxKeSS4a2oA8lt7L9xYpeusza0vH1elqakEuQo4sA+Kv3QcRVoAmeyibQFYIIfzZuQmTblgZfL9qPXwA28KHSfuucMXQTgAa/6zCGBvRz5p70Vr2+tJKKpC3iC7dCaIo4zWHEATfH7RykygMY+AJYOPTniz0N1TjvZJXSFvd/iS+Oe76PF0xZr6MvjbE7w2uyFTX8UQVFc5nE58W7E2uvFxU9jullXU+iFFqXzRlWTKMWWk1mol9dgpA+bjUGo2GPkLPc2P3sZtG/lLBhv+9gPi/JkZnCpIgc6S6n1oSxz2V/Aqpi2ync0bi50bCyiIQzeRwVLRKZw3FvSyst0YRwh1SdwuaVsHM5CMI+eO//+cG5AqZtw1qiqGIUfdzEAWg0ChrxgsU811XbiROhTFIe+kp1Vu4j92nT/ejnFddfmlYW3LP3RRF+6Ev40pI2HkPshedZmdVXBpxyUk9Z8r3uX69dgoFF9so3l714DQnMPtQ7198munkXmxCEbkXSHBPb3uPSG5mtulWdVzlVjbN7h/xmO5EL6dY26hiZOygJxetEut/8C8J0asTNYzT4QKXDUIyB+TYzWoH71vgDswVugll2h5U7/ivkzftnN1UHLkVmkSnvTvqdFy/phufcLuGtZatCAiVCeS6W1NDtpxkcEnMQII0v+RObORIFwTvfIWrPj6zaSq8gt3S8EOm5rV4ySv1dZfP8Q8W3Z4bbfveY20j+ZBi9M4gYhY/5bJuJhKnd6CwfgLvjrYKdJ+0Y9SslAMMquJSGWWYhx5lMtFr5UCVyNKQmNm7QYJDTQvXcQe1Bm6WFEgnu1zXRProfFJmBWhxo22FcKpnQoUeYvgtJ6/IGmlL4DufkV3PRWB4euIe/03Y+ZFkyjbd7FOm8oZ7lORrujWIZ9JgEJZa10aAa8dwm0maKjnGU55PpKzwzihQN8/sfQsVOPMK6pbYCreplpM89X6FEazs1AiJMbU8AEYaLxV+kXZipBus+FaOOQCkF2V37c6MFyolWPEeO/6SF63bw090wBvV9i815UVsiiVWJI5Ju5jIgzMSuecSodhk/q87M3ztIiwTc+5D+ZZvxfjBPVLsLfzz5Pa6e5H7lbNe29SAewgc0Fsvy/xnO/jLngC8DzPWbXxb+ZxKZdCNYv3+lSLNWr7GDDjwHL1Sua6TnlAkxki0OhV0F7DtAapEXDvmh2SjHXgFt4P1lFX5RZngxXMbL8zvtmBGSd0ttUWZxman0tO2aJRGFciEt6zbiGIt5q4Ci8/e7W3qa3ZSfKMKHosn69LzUZq70f+O3JdO0DDphJhEel25d3IJV2TePupZbBS5JOO09t2MKDHIv5iWfQc1hop12cAK/HHnAk/OieAG7QIyDBxEvEISBM+ky19pQzX2ssJPBSaYSLeef1Ly9UGKTZDhjAllcj+/KUGKjnwNkq9Tq4SSeh/ui4jU/GUugurb+Yzp71XQZlY9aRhXgTlQ9kqO8LDYwiucioOpNH6t8uHSUr99+IujwaAqFyz82xp2TuaA+SvOpmlS00LOsEPh7H59zOvCaNTD6eLFrqSWC1EEgAAAAAAAAAAAAAAABGhEuUVRQU78zPRT2u71iT6smiccf/ARvDc1MoPU0Ur2wtBW3ShzDKciYiPgWlhEMb14QBbF6HKdccB0QZAXhbgRNxKPqqpuOiDIC8LcCJuJR9VVNx0QZAXhbgRNxKPqqpuOiDIC8Lb8qa/K0FjYB4Si1PLdtpn/Ey1yLeSg56oFeWzS1IvezE6bSzwgrSAKOcD4G38+YUYKFeYJjlv+shWi+VJpUSAkedGE9jKLum4Ff/me3Ui32DXa/6r/dagy//zf/DRoBaPX5UGSvY0Dr2ud7dnh1jAJr21JDpreeCqsffEQ7DmG0KeNKI7EvVHu7ywrNvX7/YzX7cMYjsV9HCfULx/6ij/4mW+s5KVoyOEW1Le4J7NrGZAFJuOe8+jmiXn6umOaJTq5HtiCQQl7vtM1zQH+Ul9uCAAAAXxzVPuju5T9YLmS6Eum6OBI8/xV6qgb70wlScW2sMM8NXaeupEnq+uZrfNpvJPnE/ay0gJDy0s3XRIPP6VjJBs8SP9+8UyGYqPnHQTs1gon/VjMy8gXduX/zqzQPr/Yiol91jcH44BWUzgFqxJk2iCoZT86r2JiCsRg0nNk6wmJKQxlvAIzQFYopWA3iQr6cj4PMGh99cFvaxt3/gsjrVb5gsDwMQfYmXOntRAGJAhDvGZG5h+W+Jt6euBS+/rz8FsoIe30d1yxUQ2ShVWK3qyOmFwL7Z+YRV4XwgKCNAkoB6p/aJIA+91Gr+d3zlwLJXvHMu056iIPhZPgQDx5zpvd6YfjNlhM+475/P1hbvibOOdiK/nr2HkkY3B9LLFgiiu3JoTJSCG+HA4zjnRGy4DKngU9+3TNDwvKicNGARDhT2tt12YZXksUn3+DuEY0euBErkaRtKe7egan2fYyNFu32i5uO3ewT40EncyR5UAutFtkbKvuD5Q6ffQMZHJm0/30CLfDrl5h4eFL/G8g5wMDJncoKjZAkykH+Lg4UmB9PS247OZj7z+21k8qKVPoirxHpS9lb/WttL+zfjlMuVcPPYaH8ez8qSL/j0WyNeosO9thQNu8L+CV/srB8+ayxYgfWok60L20r/fb9BxDqLEPy5XxW97u/cgmq9KUUZWbX7gBWvmqS3MaF2/AjOIZ199mVpukVFk//wr0U5DRFKfnMt2EsO1hz1+pFkxDgJzYKDruLoZsX7uez/XFMzRgWmjvA9xbZJTYFxGxwyuINuJawb5SoyDulNrsZcoFrepnPBz+w3UAUIE7nW8w2By9Bp4KBqw0CebwnKFKMCFSEHnaNcISUI5T8y38YTXUN3ywl7WvJqDgtqEj1auGFAtydmyyoWL0JUji+P6kVTyRxX3bDmgyRvnwdBjzWDf1IlWy/OY6ANe1oQqX2OSeR9iDSsl9OWX60+N+6XaYfGULeuXsebkkmLBioTv9bGV1VF4Efg3sEpdPr0gvorSf+n55X8YuqvosqMl7gFkUPVuU6lVNhBA3pi32YduicoENbOIvVNXZrIU1349cCRCvSqqEb++9I+EsbA9qGpF9C7tC2zJ9TM1N5t3aiyMCd+SJECmZcisDVTaWAS7NqaLsCvhUIccYbg2VhLYGSON1J8p7WFQh0V0t5M+KSzfBrtYsjvrQLbkQz24mApSje5Zn/c7VSaysch5w9XkIqummHgrj0t6N8hL/MF4uwqnItlI/D6k33zse2YEKR7+lIkRNRdUqn1stcz2CYAuZ33cjl5/WbAW0+RLTjpzzCpiygHhyS3ufdd3eO0b4tTHrZRkndpx9/8qoRvvGQqvUMy3yNBxpOTMNhcUNjmt77zzP08YZcjZBuj11tZh97hLSWHgikS/wpqRB4OplRUSNFZ/2xSdXBC5xDI93i+BVby6XUFUhTvFF22o8aOgEo1/rman3hTK8Ye8D3E9hyyiukGNLm+sdxqMZfdc19/17kc/GGVsfNdf7poEp6TUjtCu5DMEka1Ut5togx7ePsF8bLTzbnTyr5JACeb64FJgEyHJJsUx/qJi6xWTUdTjU5PR671PUeD0jF74cK+/r11vuNWYtIE5DfmHcykWs82NnlP32ORMBT2JnjzxsrKn5SP/jRzdYYhAjO6bJR/qi+mVyvnKMPPZfVNNlfu/zAUKWd7pm9PyMOXo9IRcfI4aa62KEOskfOBSudivEoqZG5NEt9aSsa/wqyLCBA1qISV/DN0MG/0nWryiAAAZpb9QnDhakk3DTrdaHf9goxoR+wcFG+u7R397WnyRfxONdJD/xhux5nfNTi359N/tAmzvfT7PvWm/EXYoyFnnmWGyX8N33VChPrxbCiH2kNZl0XWfEQAEwsz15KzAadT5dfx2dDEieqXnAaGKgc5gjVGmPJmha8GEo7vZyTTeuFeSw9F2oZKaymzGT7PzICQtN4ba7jSgX5FM9L5UDO1NEQ3ay3nW7TW5cuKAFlITWfL2UV1WXPlFphEm2ThwwKSxndOoUyXyBl3YMObcWwxulEV0jpWYL8SVnPyaVANyyxgvbyIE2C7CBtxmY/Hix9DI/1l4kSl8PhHrJO9ahM8dfd1NexN8Q26Cj3QluRwS9t7RAX0WiooBnSVrk6Tfatn+T9WZyOUDddExJdN8jefPk4d5bq26En/Qkmq/PkBSg4TXKsgU1OZ2F3fiRDao9fnIG8T6+m46Ti3Y2/Rv8SJUQdZMdj5NdN1ouhMY7pR1QSsO65GpXO1Ed9owmNCQGKY+5HNWk24JuGLlo7AUQw0mfAQjy8QyLBSq5cbF84DF2rvfKACdfMR2xfLCjlKJejQ70IBQB13lMw+R4VQwPF64nKNHX/O2engRP5l4VI5EAWU41oKHLiV0t40jj+G7ap26q+euyILVE8JhCuhLeIGzUdBnMe2b1Ok6w9zPTweEmbOERvf8WDxr4Ec/XABj2oMXC4C/p6GFC2NjA2qyi5xkPAI51qfvXLzV/zIYmEqqZ8qJ5MMfg6IsIsJmeLsJHit/5AwkT9kBpK5u+GDo/QXOzk/sRv6JPk1VKfz9DDSgD0droAyS+4TCDRAAAAAAAAAABY1TfHFte6YOeCz/oT7ILwGgbi4crqzgC4ApmG27fXdTk/FxTjWZo4X6Gr1+y8/CBEjJalos/s3PtdvzHQ72a5NF9XwtCqWkRu34DFaXKZBbTeGthiKXXED1bouxRwDd1aEORz/rjldZy73aCpyC9np4c3OqwkyYTApdvS8oculsdJTsz10dGM0Z2dtaBadO3EHHn8TXk689lt5NjD0u+5vMDy3pV5dQZAmTHx3TTrTFlK86Qchw9p9pGEwl9usg4iV9Ej+uAVAskOnBAu1b4tx9n1siDx1mnWTLGniJn7han9e6HNoHNkxvq7sqXzyi6UPRkamRYxjuczfOq5r9mbBSjdVN/FXPHEAmylOtcC7j36oPtVEVRGxBBw/6BlIO3+jmZx42O69qY2NgszNGC5YE8SqkO5qcF+A0UPT6qR6+LlY3BsZfdhg6oBL9Nhkr6u1qFFrSdjJdN6UNvuMPepbQDxjTMZ+loBhW4lIwgZ7cVXbzo46zTiaHC412fGfMeiIr1HprAWrrgfAVSIfpnqNKCmo8SmQQb5aOhyI4dsXW3xYuYKJh+u1ARbd1KBowzZxaNQsaCJVRKF1qCjhOLJ9pMwxDNON+E1QeoqAPDQcYwT8FnW6dn4nbUtorbkg0zNwQZFel3ipbHO5MbU/ISAlA2xaJp8Si0O8KLnmPKFtRpw3Kvs+WOO4hbTm1p+pYbo8pLgwiprZEH61C43gXUA5Wrd+OLM8fXVzFwLo6tkbNZIN8uqtnUYeEw12jtKdKE7mMPCYjTUy4HjRELa33cYBDhoHUWWW6ZTL0ULBDcwGOY/qXEEoWpsu/DnyPGPg9uaT6vKJFjfRkFjmBka4AmFBoLurxy/uZxoOtOHNkzkSbcCqbb2DOqs5zRUJbNVZg6YA/3PdJdqZpIG0e03V/mhzA9tAosV+MDCeT1JZdTKEq3IkDmrwecqKuJhzgTVaMBUnMcQhbW2j0g+FipWw52C2oG9uN4lpDxptzjBvF0K6i+Krg9HtgXA1ivY8e2tr4GebfgOKWme2nyGYHR7qYOnOyu/CN2DPCt38MkQ5UXiBPRemfzDd/U9gsxw/9I58M381fqImxyxvhhbyACNDKVg5/Zpy4drO3bpa13UtIVrl+409xoWx9yYz5ZTzJB3kUudTt9nVxyhUFn5gHrUHRH1bdtAeXlDGoc2mtk8CO88o+X+GVZJPo0HcCUOkpJrgXDOLfkiYCgoX8IYJu2oSSKseMUl9MzGvs4jQ7Vlcisv2rVUiUZz1+DmCsYRlxQZ0FEWXT7W29Z2ucukuvQhKuTUu+bQSgLlLo+eq8VThKFhID+P28d5GIw61N2EpIy/6m9oP0SvarZjB2RwcxEYBpb4VfRJobVZ2iR2GEtx56RoesjQa4l0LAI4i1eFTQesAiXo1m4OZDwrgDViqhFId9G3j8jjtQu58AheGAsqg8Z57NFNE95DdDT7gnC45oLFTOJAK1VhI6y2thiKXkSzP2uXmJdPWoRskcfHy2kMgQpmY8iOqlgYvQ8S5UVjWtdchg4m5OTyMQaUT7dqAolvlNZ2xznirA7botWm1BVVZjY+TzQ42CpqC373LwJOI5wc7AG7H5ofAupe5PWr4vUe+8zcftS8A4jYAUjtTiF2YIpCmxVDNEkL28HzI3ZfUdOVRo5PN5YZyd2AI1sUygtcBIBmlaRSF0mWfUxsbBZmpfXp/8IQnfUXwcjknsU5wsq61olBqnUNEuaod3ltswG2fE/m4PhMkIF2BcD7z41iqrChjbYMW1/HjOIlraL+q1OWk4kxCv18PJhTng1UXYGyHc7OOO5GS3RCOZQqQoq9jxg8PmEwXccSa04PlGtrfK2bk1vYCp0lHj9APWTp77W2UhJ+2iFSNb/nkxoF5PYyqofheg4IH3VI7qpeJkAB8+GoQSU1qkMO/RjD0TUzdqy5gaNuE2ymBkvlSxhne9tOvoUEjpFCA4BObI9H+7cOFFm4EFDA+49HM7eMfXZMvcG1GLM4JLl9qVJTyTYhMK7dSIzWWLjXShDGb2CqU02nbYUybIZ+1ky63fbcgO/dUwH6SgygCopuKWx5Eeqg8YiyfiNyimqc/kSTpp15+JUs3TaKzO24rG0HintgnwsG4U57g2oa2kSBTIsn+AkdLN0e/6/ajaiCAjE6qPUjlvJWVaEV7tdGRXukWoaN7ruDYl2xk452P39+FkB4uSNzgWrCFu6mkiI1veBQ2pcYlub1gCzNK7+AUCc5rBUkqR5UFJ7ZlrCvDJ1wAqLgfuk++pB+hi91HW1K3EU/eltlcvlLRreG0bnNVFdWEXCsk7R8Nc2UqNumid/h8nngHIGl9IyOibTIn3UZVW3aQaasjEzO+kHQ0JLt1bHITmvHm5LDF5KdF8kZ8KbZLWCBHwkA3iIj5mKFxNTAIKDvj3RAObXaveoO7qJ9bhNxcWHAbzxeIMQCYOKgdqqyV1g7YUssFs3UdOYE4XUxz9UaI13q1UiZbAEZfjrSfBz1h8DIAF8uGENqASdOyDQHkQa0y2xHAe8otBjUX2f5vrfcNFGtjfOKjCA2VInRI/QLeNutQbJYw3QC37WAEDpEylLuaGDtu63Z7p50SZWNMPjz4vrlOfh16XimUlMoxNiP/V5+s6pYAbbY7LDHAh8yEz2jROtAoOSMw259GlLV6EagAldInHA0mm+7jG/RtcrCRzAVGwcA9pM287Y0jDkXSRjRNlmYs2EqoEglYWdW30qs0uX4L8VrBszzSWjq9WN3ibA2RexQJc1gdjWHVoiKuMVustnNrB/lxAngALW2nkqmTg+laAWciJXdsZfu0mrYwe35XMnC8KegihOKmVKYieMD2IaRV+NBG0pemdT7O42txYYo9yJtbsdG6wReFfiUglKHoZpxOJzrhUpsNkcfGesZNGkd6hvcWfRv9pp9IQ49GlcW2ZiLiMdRMZaunZYs57mnHBChzIuv2f2GmPAuumexWEDUc6ZtA8vEBVr5aMkPwT6YG6jBRahZE3MJx5Ylm4kzI61areCFZ9KUbq0WKXCax4AmfNQGAn4xQbMYRz86lIX0S+I5cQrthG1vUpwQ8KnnbkljozNIe6Vqc0ua0DexB9QfXBd9PRXegf6hcIt82EEdMqxLgma8PpQjw3IaWeZh0xB6z7dH0v9n/FjqlZ6Rj3FSfm1uyi+qyZhWQ0Di0mO0SeV7g+0xFLMCccCBz9u6qdEMLCUuK5v5b882+OBttDdj+zujYnUNbzUGXM1ut7E1u6UkUilGNDjhHBoxhwBzGNVwfbuiQc6l4biIRSOSKPpwZsQbaC5ADDFpLdmy40aq6umJQHbrmpCv6Bkz0Vew++RyLSo0DFijREoOgPAyjMnSDSHInE7zwCCWM99hjwDtX2TFUjsbIFRdOVmEfKLD6eomN3oAFKzU6XnkPXOPohLrne2pDFWIm+eMVdfBaJICDSuLUapC1VfGl+9JBy4lN49ff6GQ6AeHV3Vp54lCISaWKG/iY4H889skwy0pcXNzw9GfW0vqaacddTHZPwwPGH4/DmnliuW6twNujUHcpQQ50eheNg3B+ID0YnybTkWFtqbM4VidW1HWLcPBYur/idCkvMV3HT2anvWsh0XfohXnENkIYqOJI+InZNa51JMN3lkxSsOYcdUrmeUSVfR1RInDkoZ43WepKi9RjRkpPSFWMklWDizJciMtYV4ZOuDZpar7zodrySVKlDJWPFw3mE9R2DurR8IqWJGMJD66fHg0Q/iQupj916iUssLIW+NjRE8OQE4Eq7eibpFGL/6Zo+k5nT8LKLrFNM9+MGrH3tpmUTAFkXoHJMsLw+EhuF+yOCUu905siY5d0YkfxAP1GgZR7yOcg6NqVDFUVurEYtCF9Aq3CY6WZLmDyxTlFb94hfrclTb/T7vewOGWgKTK3UaV0g2mdSD62QG79+zPlxGdjGKMHOl93+MwURt8hHMxz7OXP2VuePZzTfzUBoxTI0dr54sMik1Rqw179VONnToanPwy3S3Xy87emGiEj4aoygbs/3D0UVv9EW782SGLQPP6DVKdDKRDrgwm0UyL6c7qbBMZdsXdVGwFkBWiYnxnnLFO2pLfXTX8eYNVbhKcEzNmA4MMqCyFULfgUm8Nwr1Zk2aVoNtlEfvENo3V1hq2DGMwkQmyYrRlUHnFSDmctG1VrwMy4IaQlj9zV0zIwZ8UNFc44E+gZGRajIOVJhdm998BRJkviksI4MzwqkXBWu5erOCtJsY5K6xaECG6yzyVTJl/4vm9OB4i1w5eaLW0nnR5uc2HgBYhI86Eo4AAAAAAAAiV3YTt536qMKh6ryh2e/sbsAhXbPfv4wCyWbgJyxi0vQZsRqqgb9V0cUPSOhmBXLL66Ldq3vAHTGmSY2zmOl/LPm40QYIJmSqSUAN0DkhprsxYFq9kQdVZDjvozGPn5h/FqjLsPFlBhQ3TtM/OaNZNefnpv2RmHxNY/Z+Wlq0mPNjL+z/07tkqlFpwuMXooQjdpHwnm4vL6cEGjcrXHNj2E3iHdNohZ+r7tipyTAVrBhuOxonrBUEd6WDrjKupA6JIYiGGuySSCkqDHetbprynwkefBdjiD4gtADtNjfgbTUkmmLScRpoEj5o3rV2sszzDzZwkreEeVdQ4t8M06o53EAp6uIoNyleJKy4BMxK4gVmc+jlPS5Ibr5sEfvzW2N5bIFv54MGXQfXHMQIoXX7SlrKQ1E+ViNKU/CyZg+jEt98X2nG97ybqm14eFB5I75LKOCc1jm1uLGqHX2omw2KYPOq2Mpjv0YubwGKBJUl553L2/lf4aRuSZxaGfRvmeBK+nguR9fTpYLPVi8DMdNz6lvPKlWHmTE9dalMymYtAr0aeKF2G0MeZkyqx179lO3AgFg2XVVR/s/Muggyuxks2WMSxmZG6CJA9lg14STHD7e7daD9KGlRS//y2OWpy4ujLA8pBwIWSnhDezjpCbFosNcZWZWCh5Zv1bkWx169McBSoLAjwIFsVWIP1fJUv8H/2yaUDHhu09PhJvHZIyZRq55mimIP51vnK6dVhYzQcTQpZROW0eQrn3X2xtqOxpyHLqRHY5yM0lOhnUKkaJvrpg1o2HcB/j8qnny5KmU07vnHzaixS6Ae7PxyX0T3S/yiDuEfAKSdpgaIDgg4DtD/f2wLBbtHP+R90binGLm79nIZ/4mDzkpat5CBwu+F1jnYuMKCgKmN1b7KTL4HM6fJuFc6YSvDeVImGVlEccgFv2PM4NlnPL6hWfVWhI55pDioARGRoaorw7/Ez7HAmT+EPTrmWlndOVYJB9/LzQ6mj6sPuvBwd6iN06ePttpqiz1mOXa9dmHJgtVnaBLxiszA/Dlx5IbrPEEab8f/r9rGP4p6jaEaNoO+GvcxTZ8tnNpkA3dPnUoT46Khpgct9fGMeCsGZW0LadOINJ+hmiultV1gzM2x9rDu0KHrGexWxV/8M6YsAp4/vhroWszECK8VZYOJHY+3eW77DdqD+lZiBEgsOWlowv2ARdFO1/MZh9vZ4Uszq0guGt9kccYYu5kurOGKcTjh7T1Ise4W7xiTzw2zUAF9edsDFE0pKItYMWY+8lGNLH5Sfj4IaYccUBAP3/Ba+Uusk8D7EUB0i7kdosdzH/CBYdgI+c7O5rCe5wE9DSpHl1qc+/LbVPH99dsriBwKPlnTYfbH2zmqQPRvxCAjUsIPWVlpdeZY/skeMNDtMk7cl25lU9+y/mCGnYemlVSuagu15S1RJoTyAIq0MTorKmIOUvN0PFTBGRXOGawfx96FM5t/U3cHHGqs7ZqkNEH8YHGTUyz5YNS9K9qU45AnMlW4yftcxuqnihoAQGVvqIdSUzS0fiGf69NY2YgsudO8uoQNHBUwInNzFQYCFWFd7IApid/G4F3MmRy3T/LclXtNcra41u2n3EKTwhkU/aYY8OcQ69TD8Dw/esLCRdU4WfX/df1q1+0AOeynWKee9f4vHQkx/I8UaAT6TGNBkumjRhL4llDkwdkGJvkJg9PW9xKmL9FYCCbLGVddoRt3n6xqU0691EL8NHfVi+YlUCXRZ+AUek3gWjwLOF84AqiMMckT0Bhf47YnV9IwRqWgistFIowFaR180xnDMr1tTAgDtzPpVS6Z+rsletmYRI/A2prefQ1fK8zEah4skEjFrRwARhBCYibAG4yo6jtXI6C+GhyGpg9PjggBp5eZSEenI4FsPMWk6/Q77LeGwGQSgXlEutj79XmtXbw0V/RJJaGSzh6tUkfLdKoZC0Aq63SKjKBrQZhu/0BC4Na78pMjRzEnSfCfj56jY+MIGIU+pt96B2o2wsE4dw0bzVdbpFRlA1oINJ7i9DGpBLj3UeMc8HQ4ANkeQHEFA/lv7T3aLP1xn8mLKMAe9fwCEyJrH0cREmL/KQFfjea0GoXy1sciFqt2rZ7hTgt/LnSKQ8Bju0+UUj/3DPO455GqiyIiiNEbWJEyCTNi1ix7ZImWHiMQT8cw2ABzciUEdKhNBLdacfmayMQynBquXMKLd5cDLQDIQAAABLv7dd+qjCoeq8odnv7G7AIV2z4gPG1PzhcseMce3akUytzdi66Hq+VcVulbKbB8smW+YOgToa4ysoQBbD3moVX6dPa6nHijBQdtGWK5WAXxah9wZqlZC9EJbBlescf+GnajvzH1t5uCE2fn275L5+/a7l4/hO2nyV37Hdy0LVnPiDFjEZpT8NS4Hk1AE62GK0Fr3rSuey6rnn4KxXN76h6V+vM5BnGpos+uWNOLB95K1NPFSmh2f3lYP+qgWFIZz4m2PWJZDB3vOQB2VxtZePuGzm0fieHTM61+fiqXNB7VCDYX3hnZ/YubOqxMgpeGPWrU06POZzX/8Qxd7vyr9DK944Cqeyp411jgYoj89ijHYmm1TQOcsxBm/WRNqiV+MQ4SaVqIikmXHC19hHnWF+raGYLflh3gmcDj65qtqw706N6bry7VDEDrmtPebRtijSPXsNs2YbKT7CmGS9HR9gG3ia7FozdPdULNWWnvLMykkW0qIRFzkc3vwAbt18wc44gkvOw6T4DopUPaEgNgSu1lztoB+K55PM/Q8MCt56KXr6DIgtBfW1Gu+1r2egqPgjRj6ODWhm2ovApSrwXZa/aZ68pQ7zZPYesLiTgSDlFYUYCT+c1EWKGKsCi2Tun9TJuoaCWAMCCTlPeQmQ1meSbBgCyHjFOUhdzdcchRKmBInPg3fBrc2tL+GrAgflIN9I0IxSXZ1N6hw0wuzLqWhnlF2rBPIQzXFnkKKNOjMQMgqhhlOKK6n/c1HG3a0+z2vQtOH8Mdt4T9mcc666bgYjlFFZ4Xlec4T2hB1rdUNhAe44LDciEhpmStSe+ODFx67xKQdXH18Py2TEi/mHdZkoWdMlMqPm+tk9VEz/V/s9+cewRQcABa9eheVrFKNv5Uqlijf39SB61FEsX6Sa0gWpDskvvuuKkfmjPg0C4mQcR7CwWx8u8RiqDCvj/vcigm9GucnHeGazGdZSYk2pYPIfxOVJXpDmZDsXSV5CLaNyTuvhV6qEjggW7VQwCavUr4W47QM86qwwHG1YS/Bk+s7Z0UV9VgTh175x9SJgCcFBjVyfXRJpw8CstIYYAEdqHxFpMidlYXdSYiC/42CPcg99j00O6TqbF6ycvvtWV5adpSH7Vja5lmHuji8ykRx9oEFAt4Z6OcEiH9pJ9akvV8OxPOAFpZd26yLjRbjT/jvtwzNdRsIwMTFyD1E5Z/O5Ieim3Du4p2FlqiahlBs7qU7PCwVhfEBEhw0VDhoMSESUBbh3DJrBTcvRyDEm6FVSXqwYSNRkHv/AXrN5Atii3+9XJQ5vwaiRERTxb4uLoDQRMMWCZvCvt2xXOatVNoy2gW73Ns/HSWMGZtYMlYnBfUN4d37AlPLYOIkEZzfKD/CMvWQDcwLrVwAmqaGyPTarprJ831bgzAxSBgIIXPYQ+1dBekrAYpcOMVUDviVhvpIZ9/1IlALsJ1Y6ZRE8JmhdDh+Ri8tBfecIN3Q04kEJMIJ5SIvTQYsgqNgXRRpb/GpD4zNnHGEYdXd7xALk/O3g7Sl6H+xWTAEhxEbxkWDpA62P57f249DEAdnInVbmJFbuev/44ZBKUvMWfvmNDAfH+9Og4qnppbSlYahVXvEMpUlPvbpzwX7d/coqO8MGd0f6ay4hLejJuSIJUoFPmo8p4pRQDoQ4WkbEXJx1zZ9Myi3eZIUgzPgjZ5LNCiGuU18HkEiSkolYFazeUp5OAo2kdrmWdRo0f3cFju02Q/EClk50TJENCro4jT+kUAZ0GB0bxl+rQr1Fm/m+gAAAAAAFKwg1IRsv02iyRttBZUqhAVky4RAOI8tOecOga2MWq/zSm0EiqodKh7cJ+A+dnG8Dbc3DsOg4eb5cemtn/HPWUpuivOlw956Y0H9D4Hs/wGowuBdyzDXNGxXDR3ZaPJqYBKcU8RKQ50/9QVwjH2r5NkP3MrxVhxQPPs1GzW94+Dx7j3SpzFxjgqT9DlV5BdW7Ntm+rejfuKw9PXmw0n+9KysD3BaJNqj0zXC3RXD3qL1Z+Lhq4O/jUjpyn9bYPwHiQHh2u1NVvBStNdWpG6LQiKmscqmtJug2mxBZCLeg8fpJRJ71NjTNclK99Yt3cgfS06VBGpug5XaLXuoe0SBr08TGCHs7kRXqAdHPEdv3WoQvyq0DqulCDNEXyANbk3wPtDatdZtL7i5t9dZa3tP1IOgmV8RHUcB/WagVlF4TuGcDnUtXmbYz+2T9ClgGhXmGmiyoqFlhBefhzI4BOalu3FaP4/D0b4OPmaCpM5xk3fKaVdYTcvg8mT9Z+XKsZ75Wa/nSYn1TcX7rxhJSUeOa/r1Lw6ijTwfFQr5V6Q+I9kEIdJQXlKRzw/yT/WdYpCqq6f0PDuciNjMO+KotGvcdwplSRYqyMkSTC1O2byQWKKFDLcWhvY2H700U2p7iF5i77oRVEzG9als0XamJu5gjDWWx4tT2Pl/rC+Pc17gUMbR2bbNlj437wDhQpH8OO1KJTBG1e5UGI/OcW59872POUulV4o0U74AbnVzp93CAXQRmsXB6eIjgFRfU1KlkT6u84ct/9Kn6iO50YFpMqQeuZe/2/3FpkbzbE0Kqqcxr3vH7rRDBjbJteyFqnrGj/W/CclJl1X6pFqSNf9Q/slwYKPFni6TzKGT5e6f8Y8NZKLq7NLtry2MwVgj65TF3cQsfL79fEPosnjcQb0l5Jow7nToPtMdhLit1XTLU5rYSaKUCUwDlt9IdSIXXmGOuEcfaomqcH4QVSdnpdYowL1NauCTqdmoym7m2T/E4oDI1guBAYNFKa2UTtPMVfiTcaN0yblmePfdQvLn23b+8goLfSZsEZA3EZBTDuyHRkMU+6gg34et37RkwkgiyaENV+ozIZ24tDaLXhjRTfQHBfxb3IhNC3ihUv/ATNHbt5U6jb7SMtjle9OnZgyu359GXvNo5ztcmXFpmudFmtGq5FdeOypYjuc64C0gBG1yEePvE9yLkwhQXP+Bi816aimclrAOtQpNbluJHRRyaidmfy+wyWMMpBBN20EwItTZPkvCajPOSkFpd9OaW+pVK4CEGm9GlW694lLbi79/2+mjIenzG5fv9TGGaInuMH9O4Fm8vWn3+6+vrVK94P6Em8wwST0/OWNyAm75bpdOmhbRmmwyFYawTWgKaoA9MBq0LBGlyDap7Z7fHr7aS7KDPhgJmpth31cDK3x+Zr2d19aKhdzkKTGmOTr3LIZQ+PG+VOWLlFZqrtqdnYMSG5SZl3O8Oo8WhaPIKJpWwgmGpm7MxhNgDjCWqJhGl1Yhd+HYik5eCZzbpqPvbwvVYJruW5349xpaQ9Tqlb8dN1Ucg5kU2Lt/jpJa4n4vSav/QXS8C4ZbCJYvVynfrnGuGMHVBZrcXExuoQsBSQuGUc+3CMMpDY41O85Dbv0eWYJsvU81HQVj5zi1WpovW4r8VdHjhLZwt41GQIEEtgQ9SfuHGzWlNEPsOOinPgx5mWV2K05Q5pwbnzKbj2uSD2dzQcHN8Ddbj5mkaFH7s3ixPJuMInGXWYqTknWK4gZYJsI1A1NK5N1iq/hBru5OSW6y5UVIHTmcJYuZAmeieK4UY9Vnhvw9kLuX92Gv0rX42Fa+syD1daL3AAAAAASXcorholLCHxApiWI5spsNR8/00Dv8qiI3YbiWSmre1ivb3UnXVA+Q6zkoi0wZf0tzu08utpTnI9oZBJgkwXylmNN3WDVAisBU2M2/6q1MHYxKsMsWF4W2nopxylfZ0fhgnFkTnxDZTkUwMtaT9KMJpwpeClumor5QJKYgBd9k+skbjxBbVvFBrFEEmt5S4C1GKscfDXulLFgNEtMcAFApBCX5UozJbaC/ggqYoqgJWZfHq29dht9+qCHuV2PxonzK/69d5p658NdQ4rxLvTCYdOBWv2AL2oN8l0tstEFPwGSrJUhMTSUVnY/oeBA66VWtHlITCB1NuJuOiciFDnvmxXQLBCtJQQu+rzHBxw92jgq5IH+o+gGQHiNS3gh6q2wlEQYFyBA+DFpODDbX0CO/o1PiQ3quzl5dsUWHrc+C6N7innWQ7ZjOl/NvH8XclVewySMqRFdU46DUJ7CSvs52V3nU4Z5wF+zdmcqXzKBNVwwtN7zYaurdXgaGDiWnLplXUJIYdqBXIhqCK4o41HWvKx6gpxSp9+HkejplXlm+d9PDdQfHM6xJpkHEok0t/LCC79Q2v9hDq7c5vb8pVM7FSu1TqcKxRWfZIQ1PK6Yv2iDHRjTueXTsSs8HxZS5Thv0MO/PKdR1L8P6CKk/GXJu01l08tYFHtQWusffRPuQLg0pYWd4yFTV/sSG2VxvskKndyXHPJgJTXdFb8qyOHnBCEOuPW+eo4A/Zz+OOUbZ8cH0Bwmazp+ev7lgZ+nNIK6Fuvq6aLVRbNh/T79snyiSxQ0ejH6Gm5OaYhuLDEFc8ye+9O4lTq+qnQ1malEKF1oLa4l9196MBJBKR4KQWrw9b0F6Uyd4X8bfwP35XLsEvM6BI75C79HVyO4/WgfzFUtsEOR+pwzwtUbR/I3iwGNpyf3d7TqXaLl38wtUFSAlPyrWRrUBiY2QBR7tdXC/x2LzDAxt5VeZMVduYNiqNfz+y5Fa/Stu/cbyBsMX74R1HAgHG56J0i2gN21Q4qX2WWGquFqq8ge0481Uy/MMJq4tpHk5yENgKsDUA42+svNThB9W4Yb605yyRX3OpyRtTmd4BOalu3FaP4/D0b3Ojmq8cLpeQnuvehNcuzm4JM35emfsH2ePLX6xwNIF/VGy5+FIUNE+UDymDdX1ukJFQ3NsZqnc8Xl1BF9vwx2aTmIs2GNpipyyhImeT0793O7/Do6HAMS4zPdZSUP8tCSjwL2i+fmBWlVfs/Zr0uNfbz3I/NwoywF5ozvNpCRZH3NeM/N7w8ysrbvnVuSc75TakZDN0AQTf751XHL/WQ8I3EuBNOn9gXZ8bkeK2W/fe1MsPzSyaHif5v2j/qCB8uN+/Ajfj7B/t8PWxVboYLJNlzMDmmgVymt8hbj2xkjkJxJsvCGBUccenKGnLMfZD1OFgOqJLWA9tOV9IYqHOSfh2IpOXgmc26aj8A+167q1vJYbyjdT3dem01VMuf7G2KfWBOjQiJsUa+Yw+ocJuNyrzpWncEvJf2CKNQGfo5bSKkjGIe2zeuQ8mOVhrIcwgBL79jok5/7CLUCGgS5eYZxXDHuSm/JUfipEa5YgC9cE8N2NLcsA8aM0lAUCEwshc/R2n+nh9WXXMhSRSJMSFftpZdVUkkvkrB+U5Dt9fVOywm1RerPxcNXB38akdoh6/BG6fd8tMv/dbppRjKZqI+m0wT5nulT7zPp3gp/Zgrz4v0B8PWR5fpqaI3N7ipJWkvFkHcfkCntJvhBhYYK1BuJ2iOG95ca9Utljdq7ZK5rAG/FBjPv+9UaJHhc7QSOWfPNqaNToTQnz6Ai9cxaSJaAblPoy9ceO0hL45rK+vGBpm5M8HsjkVcS5UFx5541ocvR6QZFpsbX3iHfRwFAmyVqgzNynAsMd/SMklaRIIsvAtf1Gmu8TXkmbUBW1dijal38HCWg2zxfo6Bxom+ephX6iwsRLzYWKY2kuvAkPWzBydEAaq5245QxVNnrqtjBDfVKOz5RD38miI1Fpb9SiNX7lC6+GLydrWUGQkCfU/yIY/j16Lz7DM/kT+7BRlvlb4igispzrALXZ/URdT/+9cnQnTuHbSon+sY4yj6jwubk58tJGM/bknEsaj8buag9iENPgAggMcHPLC9hTF5f3F2rSo0NG8iM2TqDhXA7CTo7aaKqN6BNpSLhHpdlJgdjjgyJx/Jc6crZBIs9fCHcjK5DPa6o8JrSgfQeP9cv9/ADcOaJ8FPtZ6UkasMMg/6MD/YSqOaRIBFMIYZY/mGiODpHZLi+gdi+KWBrtIC/TSWQOsWuzqjhdIjLd0Qa3sPu4SZt6RlM1kb1BBpL3dez3P8IxfIsyN2jwqkNEfKpOGTitAvbJdUJXWQAKc1ohNzIO1LRH12dm6wneUS+sDUbW+D68NXGGCTn3IHjIum7lP0Btq5rsbmeLj0hD8G3InLD21BEoUOaC2Lvue21HSImJAZ2zGXKjG1192hbJkLBSEI4WJO8oj6zvvzeXNPc4LCloeIOE0m9X/zDZaCC/PjiaZqnIKHzVzPst5saXwejsrzb1DpyhWFjAAp1H35j2qRrUU5sGGh1WNY7LjRFXv05vn/SAjW4XZWqDqZQTGY7e3/izd5Ir+pfszA73UAtkKgjpe6M5RTdDNV6dKlCcq98BVpR04cxPfExu/73yL7wrhe3nMOUgJj79w9Z/CllvgVEAZZFOWy7HS6FRY/ZSnPEzejd9R89B7ElBlQlBowCH+MGeoivO05Ch24QcF2Ocz7z/H0yTevNGRW49+jt7QenZCtWj444CAAAAAAAEt4MMzop7NmERzbfa4J4CPl8GsPVEXBlUqw1VuZZx7tpf3Md0QWnUpEAAAr15erMk69csl2S8kp6qgNGL1WXRmih9vFBImqgplNcXjDxsy9c1chPdA73neWEbOhBxVqNIRrNHfLFgm4NlRcOXe4XQ+oHDxFcIA5/p78/CSIqWf08yMhH2mhrTCZXsu38RhsjvNADb4vacW3hzYELIeeovaOACVbYfyDKFQvOBXf28qFazAjz2LVZJXqJ/k46Huma/xLYi+YVvoyHf266XA1s1tMGQMCYUvNgxohKasTZnjVYRO2v8dQ/iwImrseQuECxgG3qq5m4LrpSGlD91yzIU9iOP2McIxXeMz7fjANSfq1PQ/3AM0USRO7wWofsONCH8ndCBO3feBowDeh64aNeQW+5hCKdmnMklMhnxAffTsM0edXQ6q9bqZKFkCWe8mppgO6ilrppGQj+zk0Mq8RjD0TwjSX9sH1S2wUyMQ/iGAm7meqJO6jaQvlYeL8AxvRZ/wPBT+pjnXbvjnWH8deAdwoezw4giDXUIWsThMtMGM2fLD/wJAQ6C6zESzlfZV4AvLb6K4c1BMFyVJFK9OU37djus5ffACg6lnxFyxntqcTxFUh2ifmtqXds63KuwtA4taESODouBZRcUD7qpBfee5iWS1sH+f8a9o92XiRm+QYoppNiNQD9vqtipYwuHjSt7rm1v3gtz2wnYKvkgqGCp2JwlkoXph20WFYekq41AKHekUxzb2miEYvV3au13Zmy8by3z2Oi2xR6Vq4vLsscy1VL2trxLgzscnH/04i3euu3Nc4s/rhxpTvfQRx1tAGXRfvt/GZ3+RdzMi2OWh+vdVgP5FNpOyDtivbmYtCtXKSfnAeEhX/d9eChe1tk/5sYeILhMdRuKSrH6McSpuaQaPS5AsK1wunDbJLEcyhCidvkVCIbdnpXPLnhuQJ0fLD/BN5t71P8J5eJqOii3djTHCjZOfZtMbLMAGSYLskbqh7H2QsIhWGfsj2w/Fgoc02zLxicdXovQAcra7X1/G0NAWh6vpAuJmGJ8EDQfYAeydPfFgGUElTle2WxdqPzYLuL0CI+G9/XqZIDzKqxlqzuCn9eqP3WSRekXgVkW8HLMKmbZXJ3lhvByQBJHS7deHuOyrKiHvASMkuQygXJx4NH8Tf9NyY5fOPWt+5F/UOhj2Wkl4TRDzpYiU8dAqJ+gTY8ccyMKP0PfQlxi1UzHVqj8xZk6Qp5qXoiW/bVG8yiWs9qT1TISYcxS0NPPEko4bisBEQuojVJ8YYEcAp7kPfApVYmdJMYPZPCGsI3sqMCYeu+MdvpwN9mAJdVNPBpf3FEZuYQqYZRwlcJkfGQ/Mfr8N1/AzyT89mCcXXstJpwk50cz85MfT13hdXrTLbfPXpQHjX2lcoDNFnSnQjez6DwO8QrYHD3dxBbcqf2wYvjyP/KF/Tpqa9a89XEryDLmMAoIl+L8T68PXOYmNHqQozMOtG0/OSzTvwj9EJ2+CGnM+lqgxqISdBjRtNAC2VM2L4SqzDqGIhYZwwww9XUty+3uhSDEWZjGtBM0X6M106dVtfmndx8fpnou6lQteUkkOtW6OzI3FTZAZyVkhjVW739QyE75Erm8u4PUZ8yQnjiwYb0lYnuGtBGJi1bdmyLvs8HcbyEJgzxXRwAAD4fQrSQC2SFb1Jq9b+8sgejpk1BjV9bMnQaYAAAABfb1n9yA9rRGuQDkcgAAAAETWFBWcBsAfYpYwfbftO32CJcAAACW6Rwu6ko6lBZTSgAA" width="882" height="593" alt="Team Board with calls, people reached, talk time, interested leads and late follow-ups for three callers" />
+    </div></section>
 
-      <div class="dl-grid">
-        <article class="dl-card" id="card-macos">
-          <div class="dl-top">
-            <div class="dl-ico" aria-hidden="true"></div>
-            <span class="badge" id="badge-macos">Universal</span>
-          </div>
-          <div>
-            <div class="dl-title">macOS</div>
-            <div class="dl-sub">Apple Silicon (M1–M4) &amp; Intel • macOS 13+</div>
-          </div>
-          <div class="dl-stats">
-            <span id="size-macos">~1.7 MB</span>
-            <span id="dlcount-macos">Latest ZIP</span>
-          </div>
-          <a id="link-macos" class="btn btn-primary btn-block" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-macOS-Universal.zip">
-            Download for macOS
-          </a>
-          <div class="dl-tip">
-            <div style="font-weight:700;color:#e2e8f0;margin-bottom:4px;">First-Time Open (1-time macOS Gatekeeper):</div>
-            <div style="margin-bottom:4px;">1. Unzip &amp; drag to <code>Applications</code>, then open once (click <strong>OK</strong> if blocked).</div>
-            <div style="margin-bottom:4px;">2. <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> → Touch ID / password → <strong>Open</strong>.</div>
-            <div style="margin-bottom:5px;">3. Allow <strong>Accessibility</strong> once for click-to-dial.</div>
-            <button type="button" id="btnCopyMacFix" class="btn btn-sm" style="width:100%;font-size:11.5px;padding:6px 8px;">📋 Copy Terminal 1-Line Fix</button>
-          </div>
-        </article>
+    <section id="price"><div class="wrap">
+      <div class="ph"><h2>One price for the whole office</h2>
+        <div class="seg" role="group" aria-label="Pay by"><button type="button" data-p="month" aria-pressed="true">Monthly</button><button type="button" data-p="year" aria-pressed="false">Yearly</button></div>
+      </div>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><div class="price">₹0</div>
+          <ul><li>Click any number to call</li><li>Follow-up reminders</li><li>WhatsApp templates</li><li>Auto-dial up to 25 people a day</li></ul>
+          <a class="btn" href="#download">Download</a></div>
+        <div class="plan"><h3>Solo, for 1 caller</h3><div class="price"><span data-month="₹499" data-year="₹4,999">₹499</span> <small data-month="a month" data-year="a year">a month</small></div>
+          <ul><li>Everything in Free</li><li>Unlimited auto-dial</li><li>Daily WhatsApp report</li></ul>
+          <a class="btn" href="#download" data-buy="Solo">Start free trial</a></div>
+        <div class="plan main"><h3>Office, up to 5 callers</h3><div class="price"><span data-month="₹1,499" data-year="₹14,999">₹1,499</span> <small data-month="a month" data-year="a year">a month</small></div>
+          <ul><li>Everything in Solo, for 5 people</li><li>Team Board for the owner</li><li>One licence key for everyone</li></ul>
+          <a class="btn go" href="#download" data-buy="Office">Start free trial</a></div>
+      </div>
+      <p class="fine" id="payNote" hidden>To buy, message us on WhatsApp and pay by UPI. We send your licence key in the same chat.</p>
+    </div></section>
 
-        <article class="dl-card" id="card-windows">
-          <div class="dl-top">
-            <div class="dl-ico" aria-hidden="true">⊞</div>
-            <span class="badge" id="badge-windows">Portable</span>
-          </div>
-          <div>
-            <div class="dl-title">Windows</div>
-            <div class="dl-sub">Windows 10 / 11 • Native .NET Framework 4.x</div>
-          </div>
-          <div class="dl-stats">
-            <span id="size-windows">~220 KB</span>
-            <span id="dlcount-windows">Latest ZIP</span>
-          </div>
-          <a id="link-windows" class="btn btn-primary btn-block" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-Windows.zip">
-            Download for Windows
-          </a>
-          <div class="dl-tip">Extract ZIP and run <code>ClickToCall.exe</code>. If SmartScreen appears on first run: click <strong>More info → Run anyway</strong>.</div>
-        </article>
+    <section id="download" class="tint"><div class="wrap">
+      <h2>Download</h2>
+      <p class="lead">Get the computer app and the Android app. The 14-day trial starts by itself.</p>
+      <div class="dls">
+        <div class="dl" style="background:#fff"><h3>Windows</h3><p class="fine">Windows 10 or 11 <span id="size-windows"></span></p>
+          <a class="btn go" id="link-windows" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-Windows.zip">Download for Windows</a>
+          <details><summary>First time opening</summary><ol><li>Extract the ZIP and open ClickToCall.exe.</li><li>If Windows shows a blue screen, press More info, then Run anyway. It appears because the app is not from the Microsoft Store.</li></ol></details></div>
+        <div class="dl" style="background:#fff"><h3>Mac</h3><p class="fine">macOS 13 or newer <span id="size-macos"></span></p>
+          <a class="btn go" id="link-macos" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-macOS-Universal.zip">Download for Mac</a>
+          <details><summary>First time opening</summary><ol><li>Unzip, move the app to Applications and open it once.</li><li>Go to System Settings, Privacy &amp; Security, and press Open Anyway.</li><li>Allow Accessibility so click-to-call works in every app.</li></ol></details></div>
+        <div class="dl" style="background:#fff"><h3>Android phone</h3><p class="fine">Android 8 or newer <span id="size-android"></span></p>
+          <a class="btn go" id="link-android" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-Android.apk">Download for Android</a>
+          <details><summary>First time opening</summary><ol><li>Open the APK file and allow installing from this source.</li><li>Allow phone and call log access.</li><li>Scan the QR code shown on the computer.</li></ol></details></div>
+      </div>
+      <p class="fine">Version <span id="ver">latest</span>. <a id="link-release-page" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest">Release notes</a></p>
+    </div></section>
 
-        <article class="dl-card" id="card-android">
-          <div class="dl-top">
-            <div class="dl-ico" aria-hidden="true">🤖</div>
-            <span class="badge" id="badge-android">Release APK</span>
-          </div>
-          <div>
-            <div class="dl-title">Android</div>
-            <div class="dl-sub">Android 8.0+ • Permanent Release Keystore Signed</div>
-          </div>
-          <div class="dl-stats">
-            <span id="size-android">~481 KB</span>
-            <span id="dlcount-android">Latest APK</span>
-          </div>
-          <a id="link-android" class="btn btn-primary btn-block" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/ClickToCall-Android.apk">
-            Download Android APK
-          </a>
-          <div class="dl-tip">Open the downloaded APK, allow <strong>Install unknown apps</strong>, grant Phone/Call Log/Contacts permissions, then scan the QR code on your laptop.</div>
-        </article>
-      </div>
+    <section><div class="wrap"><div class="rules">
+      <h2>Made for enquiries, not cold calls</h2>
+      <p>Use ClickToCall to call people who asked you to call, and your existing customers. In India, sales calls to people who did not ask cannot be made from ordinary 10-digit numbers, and complaints can get a number blocked. If you use automatic dialling, ask your telecom operator what you must declare.</p>
+      <p>Anyone who says "do not call" can be blocked with one key, and the auto-dialer will skip them.</p>
+    </div></div></section>
 
-      <div class="notes-box">
-        <div>
-          <strong id="notesTitle">Release Manifest &amp; Integrity</strong>
-          <div id="notesBody">All downloads are verified with SHA-256, RSA-3072, and Ed25519 signatures during in-app auto-updates.</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-sm" id="link-manifest" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/latest.json">latest.json</a>
-          <a class="btn btn-sm" id="link-release-page" href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest">Release Notes ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section id="features">
-      <div class="sec-head">
-        <h2>Built for speed, sales teams, and zero bloat</h2>
-        <p>Pure OS-native engines (Swift, C#, Java) paired with one ultra-light Studio UI that updates live over the air.</p>
-      </div>
-      <div class="feat-grid">
-        <div class="feat"><div class="feat-ico">⚡</div><h3>Click-to-Call Anywhere</h3><p>Hover, select, copy, or Option/Alt+Click numbers inside Chrome, Excel, PDFs, or CRMs — even extract numbers via screen OCR.</p></div>
-        <div class="feat"><div class="feat-ico">🎧</div><h3>Call History &amp; Recordings Popup</h3><p>When a number already has history, contact info, or recordings on your phone, tap the compact Info badge to view &amp; play right from your laptop.</p></div>
-        <div class="feat"><div class="feat-ico">📋</div><h3>Auto-Dialer &amp; WhatsApp Studio</h3><p>Import leads, track dispositions &amp; follow-up timers, block DND numbers, and send instant WhatsApp follow-up templates.</p></div>
-        <div class="feat"><div class="feat-ico">📶</div><h3>Wi-Fi + Bluetooth Offline First</h3><p>Direct local LAN connection with automatic Bluetooth fallback and hotspot subnet discovery — works with zero internet.</p></div>
-        <div class="feat"><div class="feat-ico">👥</div><h3>Seniors, 3-Way &amp; Clipboard Sync</h3><p>Fast transfer/conference dialing, shared clipboard history (50 items), text snippets, and quick file/URL push to phone.</p></div>
-        <div class="feat"><div class="feat-ico">🚀</div><h3>Dual-Slot Signed Auto-Updates</h3><p>Native apps and live UI bundles update safely with automatic rollback if anything fails — never locked out offline.</p></div>
-      </div>
-    </section>
-
-    <!-- Setup -->
-    <section id="setup">
-      <div class="sec-head">
-        <h2>Up &amp; calling in 60 seconds</h2>
-      </div>
-      <div class="steps-grid">
-        <div class="step"><div class="step-num">1</div><h3>Install on Laptop</h3><p>Download the macOS or Windows package above, launch ClickToCall, and allow Accessibility (macOS) so click-to-dial works everywhere.</p></div>
-        <div class="step"><div class="step-num">2</div><h3>Install Android APK &amp; Scan QR</h3><p>Install the tiny 481 KB APK on your Android phone, open <strong>Devices</strong> on your laptop, and scan the QR code to pair privately.</p></div>
-        <div class="step"><div class="step-num">3</div><h3>Click Any Number to Dial</h3><p>Select or Option/Alt+Click any phone number. Optional: add your own free Firebase RTDB in Security tab for 4G/5G remote networks.</p></div>
-      </div>
-    </section>
-
-    <!-- Security -->
-    <section id="security">
-      <div class="sec-head">
-        <h2>Privacy &amp; Security by Default</h2>
-        <p>Every customer stays isolated from day one — no shared developer database, no cross-customer call leaks.</p>
-      </div>
-      <div class="trust-grid">
-        <div class="trust"><strong>100% Local-First</strong><span>Wi-Fi &amp; Bluetooth default. Cloud relay stays OFF unless you opt in.</span></div>
-        <div class="trust"><strong>Auto-Private Rooms</strong><span>Each install generates a unique cryptographic Room PIN (never shared).</span></div>
-        <div class="trust"><strong>RSA-3072 + Ed25519</strong><span>Every auto-update binary &amp; UI bundle is verified before installation.</span></div>
-        <div class="trust"><strong>Bring Your Own Cloud</strong><span>Need 4G/5G dialing? Plug in your own free HTTPS Firebase RTDB in 60s.</span></div>
-      </div>
-    </section>
+    <section id="faq" style="padding-top:0"><div class="wrap faq">
+      <h2 style="margin-bottom:20px;">Questions</h2>
+      <details><summary>Does it work with iPhone?</summary><p>No. The phone that makes the calls must be Android.</p></details>
+      <details><summary>Where is my customer data?</summary><p>Your leads, notes and call history are saved on your own computer and phone. When the two are on different networks, call commands pass through our cloud relay (Google Firebase) in a room that belongs only to you. You can turn the relay off under Security. If you connect an AI service, the notes you analyse go to that service.</p></details>
+      <details><summary>What happens after 14 days?</summary><p>The app moves to the Free plan. Your leads, notes and call history stay.</p></details>
+      <details><summary>Does the report go out by itself?</summary><p>The app prepares it and reminds the caller after 5 pm. The caller presses one button and sends it from their own WhatsApp.</p></details>
+      <details><summary>We have more than 5 callers</summary><p>Take one Office plan for every 5 people.</p></details>
+    </div></section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <div><strong>ClickToCall</strong> • Local-First Auto-Dialer &amp; Sales Studio</div>
-      <div class="foot-links">
-        <a href="#downloads">Downloads</a>
-        <a href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases">All Releases</a>
-        <a href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases/latest/download/latest.json">Update Manifest</a>
-      </div>
-    </div>
-  </footer>
+  <footer><div class="wrap row">
+    <span id="footName">ClickToCall</span>
+    <a data-wa="Hello, I have a question about ClickToCall." hidden>WhatsApp</a>
+    <a href="https://github.com/VEONKUMAWAT/click-to-call-releases/releases">All versions</a>
+  </div></footer>
 
   <script>
     (function () {
-      const REPO = 'VEONKUMAWAT/click-to-call-releases';
-      const API_URL = `https://api.github.com/repos/${REPO}/releases/latest`;
-      const BASE_DL = `https://github.com/${REPO}/releases/latest/download`;
-
-      const FALLBACK = {
-        macos: `${BASE_DL}/ClickToCall-macOS-Universal.zip`,
-        windows: `${BASE_DL}/ClickToCall-Windows.zip`,
-        android: `${BASE_DL}/ClickToCall-Android.apk`,
-        manifest: `${BASE_DL}/latest.json`
-      };
-
+      // Filled in by owner/set-seller.mjs
+      const SELLER = {"name":"Eshlike","whatsapp":"918209949186","upi":"8209949186-2@ybl"}; // @seller
       const $ = (id) => document.getElementById(id);
-      const fmtBytes = (b) => {
-        if (!b || b <= 0) return '';
-        if (b < 1024 * 1024) return `${Math.round(b / 1024)} KB`;
-        return `${(b / (1024 * 1024)).toFixed(2)} MB`;
-      };
-      const fmtDate = (iso) => {
-        if (!iso) return '—';
-        try { return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); }
-        catch { return '—'; }
-      };
+      const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      let period = 'month';
 
-      function detectOS() {
-        const ua = (navigator.userAgent || '').toLowerCase();
-        const plat = (navigator.platform || '').toLowerCase();
-        if (ua.includes('android')) return 'android';
-        if (plat.includes('mac') || ua.includes('mac os')) return 'macos';
-        if (plat.includes('win') || ua.includes('windows')) return 'windows';
-        return 'macos';
+      const wa = (text) => 'https://wa.me/' + SELLER.whatsapp + '?text=' + encodeURIComponent(text);
+      if (SELLER.name) $('footName').textContent = 'ClickToCall by ' + SELLER.name;
+      if (SELLER.whatsapp) {
+        document.querySelectorAll('[data-wa]').forEach((a) => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; });
+        $('payNote').hidden = false;
       }
-
-      const os = detectOS();
-      const copyBtn = $('btnCopyMacFix');
-      if (copyBtn) {
-        const fixCmd = 'xattr -dr com.apple.quarantine /Applications/ClickToCall.app && open /Applications/ClickToCall.app';
-        copyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(fixCmd).then(() => {
-              copyBtn.textContent = '✅ Copied! Paste in Terminal';
-              setTimeout(() => { copyBtn.textContent = '📋 Copy Terminal 1-Line Fix'; }, 2400);
-            }).catch(() => prompt('Copy & run in Terminal:', fixCmd));
-          } else {
-            prompt('Copy & run in Terminal:', fixCmd);
-          }
+      function showPrices() {
+        document.querySelectorAll('[data-month]').forEach((el) => { el.textContent = el.dataset[period]; });
+        document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === period)));
+        if (SELLER.whatsapp) document.querySelectorAll('[data-buy]').forEach((a) => {
+          const price = a.closest('.plan').querySelector('[data-month]').dataset[period];
+          a.textContent = 'Buy on WhatsApp'; a.target = '_blank'; a.rel = 'noopener';
+          a.href = wa('Hello, I want the ClickToCall ' + a.dataset.buy + ' plan (' + price + ' a ' + period + ').\nBusiness name: ');
         });
       }
-      const labels = {
-        macos: '⬇ Download for macOS',
-        windows: '⬇ Download for Windows',
-        android: '⬇ Download Android APK'
-      };
-      const cta = $('primaryCta');
-      cta.textContent = labels[os] || '⬇ Download ClickToCall';
-      cta.href = FALLBACK[os] || '#downloads';
+      document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { period = b.dataset.p; showPrices(); }));
+      showPrices();
 
-      const featCard = $(`card-${os}`);
-      const featBadge = $(`badge-${os}`);
-      if (featCard) featCard.classList.add('featured');
-      if (featBadge) { featBadge.textContent = 'Detected • Recommended'; featBadge.classList.add('badge-hot'); }
+      const num = (id, max) => Math.min(max, Math.max(0, parseFloat($(id).value.replace(/[^\d.]/g, '')) || 0));
+      function calc() { $('cOut').textContent = inr(num('cEnq', 1e6) * num('cMiss', 100) / 100 * num('cWin', 100) / 100 * num('cVal', 1e8)); }
+      ['cEnq', 'cMiss', 'cWin', 'cVal'].forEach((id) => $(id).addEventListener('input', calc));
+      calc();
 
-      fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      fetch('https://api.github.com/repos/VEONKUMAWAT/click-to-call-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((rel) => {
-          const ver = rel.tag_name || 'latest';
-          $('navVersion').textContent = ver;
-          $('heroVersion').textContent = ver;
-          $('heroDate').textContent = fmtDate(rel.published_at);
-          if (rel.html_url) $('link-release-page').href = rel.html_url;
-
-          let totalDownloads = 0;
-          const assets = Array.isArray(rel.assets) ? rel.assets : [];
-          const byKey = {};
-
-          assets.forEach((a) => {
+          if (rel.tag_name) $('ver').textContent = rel.tag_name;
+          (rel.assets || []).forEach((a) => {
             const n = (a.name || '').toLowerCase();
-            totalDownloads += Number(a.download_count || 0);
-            if (n.includes('macos') && n.endsWith('.zip')) byKey.macos = a;
-            else if (n.includes('windows') && n.endsWith('.zip')) byKey.windows = a;
-            else if (n.endsWith('.apk')) byKey.android = a;
-            else if (n === 'latest.json') byKey.manifest = a;
+            const k = n.endsWith('.apk') ? 'android' : n.endsWith('.zip') && n.includes('macos') ? 'macos' : n.endsWith('.zip') && n.includes('windows') ? 'windows' : '';
+            if (k && a.size) $('size-' + k).textContent = '(' + (a.size < 1048576 ? Math.round(a.size / 1024) + ' KB' : (a.size / 1048576).toFixed(1) + ' MB') + ')';
           });
-
-          $('heroDownloads').textContent = totalDownloads.toLocaleString();
-
-          ['macos', 'windows', 'android'].forEach((k) => {
-            const a = byKey[k];
-            if (!a) return;
-            const link = $(`link-${k}`);
-            const size = $(`size-${k}`);
-            const cnt = $(`dlcount-${k}`);
-            if (link && a.browser_download_url) {
-              link.href = a.browser_download_url;
-              if (k === os) cta.href = a.browser_download_url;
-            }
-            if (size) size.textContent = fmtBytes(a.size);
-            if (cnt) cnt.textContent = `${Number(a.download_count || 0).toLocaleString()} downloads`;
-          });
-
-          if (byKey.manifest && byKey.manifest.browser_download_url) {
-            $('link-manifest').href = byKey.manifest.browser_download_url;
-          }
-
-          if (rel.body && rel.body.trim()) {
-            $('notesTitle').textContent = `What's New in ${ver}`;
-            $('notesBody').textContent = rel.body.replace(/\s+/g, ' ').trim().slice(0, 220);
-          } else {
-            $('notesTitle').textContent = `Release ${ver} • Verified & Ready`;
-          }
-        })
-        .catch(() => {
-          $('heroVersion').textContent = 'Latest Release';
-          $('navVersion').textContent = 'Live';
-        });
+        }).catch(() => {});
     })();
   </script>
 </body>
