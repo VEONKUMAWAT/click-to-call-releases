@@ -45,8 +45,8 @@
     .calc input { width:100%; max-width:260px; font:600 20px Mukta,system-ui,sans-serif; color:var(--ink); padding:9px 13px; border:1.5px solid #9db0c3; border-radius:var(--r); background:#fff; margin-top:4px; display:block; }
     .out { margin-bottom:10px; font-weight:800; font-size:clamp(44px,7vw,76px); line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
     .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:32px; counter-reset:s; list-style:none; }
-    .steps li { counter-increment:s; border-top:3px solid var(--ink); padding-top:14px; }
-    .steps h3::before { content:counter(s) ". "; }
+    .steps li, .plain > div { counter-increment:s; border-top:3px solid var(--ink); padding-top:14px; }
+    .steps li h3::before { content:counter(s) ". "; }
     .steps p, .board p, .faq p { color:var(--soft); }
     .board { display:grid; grid-template-columns:.75fr 1.25fr; gap:48px; align-items:center; }
     .board img { width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r); display:block; }
@@ -131,10 +131,19 @@
     <section id="how"><div class="wrap">
       <h2>Working in one sitting</h2>
       <ol class="steps">
-        <li><h3>Install on computer and phone</h3><p>Windows or Mac, plus an Android phone. Scan one QR code to join them over Wi-Fi or Bluetooth.</p></li>
+        <li><h3>Install on computer and phone</h3><p>Windows or Mac, plus an Android phone. Scan one QR code to join them over Wi-Fi, Bluetooth or the internet.</p></li>
         <li><h3>Add your enquiries</h3><p>Paste from Excel or drop a CSV file. Repeat numbers are removed for you.</p></li>
         <li><h3>Press start</h3><p>The phone dials one person after another. After each call, press one key to save the result and the next call date.</p></li>
       </ol>
+    </div></section>
+
+    <section style="padding-top:0"><div class="wrap">
+      <h2>Nothing slips after the call</h2>
+      <div class="steps plain">
+        <div><h3>Missed calls come back to you</h3><p>See every missed call from the last 7 days that nobody has returned, and call them all one by one.</p></div>
+        <div><h3>Hear recordings on the computer</h3><p>If your phone records calls, open any number and play its recordings there, at up to double speed.</p></div>
+        <div><h3>AI writes the call note</h3><p>Connect your own Gemini or Groq key. AI listens to a recording and suggests a note, a follow-up time and a WhatsApp message for you to check.</p></div>
+      </div>
     </div></section>
 
     <section class="tint"><div class="wrap board">
@@ -155,7 +164,7 @@
           <ul><li>Click any number to call</li><li>Follow-up reminders</li><li>WhatsApp templates</li><li>Auto-dial up to 25 people a day</li></ul>
           <a class="btn" href="#download">Download</a></div>
         <div class="plan"><h3>Solo, for 1 caller</h3><div class="price"><span data-month="₹499" data-year="₹4,999">₹499</span> <small data-month="a month" data-year="a year">a month</small></div>
-          <ul><li>Everything in Free</li><li>Unlimited auto-dial</li><li>Daily WhatsApp report</li></ul>
+          <ul><li>Everything in Free</li><li>Unlimited auto-dial</li><li>Daily WhatsApp report</li><li>AI notes from recordings, with your own AI key</li></ul>
           <a class="btn" href="#download" data-buy="Solo">Start free trial</a></div>
         <div class="plan main"><h3>Office, up to 5 callers</h3><div class="price"><span data-month="₹1,499" data-year="₹14,999">₹1,499</span> <small data-month="a month" data-year="a year">a month</small></div>
           <ul><li>Everything in Solo, for 5 people</li><li>Team Board for the owner</li><li>One licence key for everyone</li></ul>
@@ -190,7 +199,8 @@
     <section id="faq" style="padding-top:0"><div class="wrap faq">
       <h2 style="margin-bottom:20px;">Questions</h2>
       <details><summary>Does it work with iPhone?</summary><p>No. The phone that makes the calls must be Android.</p></details>
-      <details><summary>Where is my customer data?</summary><p>Your leads, notes and call history are saved on your own computer and phone. When the two are on different networks, call commands pass through our cloud relay (Google Firebase) in a room that belongs only to you. You can turn the relay off under Security. If you connect an AI service, the notes you analyse go to that service.</p></details>
+      <details><summary>Where is my customer data?</summary><p>Your leads, notes and call history are saved on your own computer and phone. When the two are on different networks, call commands, call history and recordings you ask for pass through our cloud relay (Google Firebase) in a room that belongs only to you. Recordings are locked on the phone before they leave it, and only your paired computer can open them. They are deleted from the relay after they arrive. You can turn the relay off under Security. If you connect an AI service, the notes you analyse go to that service.</p></details>
+      <details><summary>Will my phone's recordings show up?</summary><p>ClickToCall does not record calls itself. It finds the files your phone's recorder saves, and plays them on the computer over the same Wi-Fi, Bluetooth or the internet. A few phone apps lock their recordings inside themselves, and those cannot be read. Tell people when you record a call.</p></details>
       <details><summary>What happens after 14 days?</summary><p>The app moves to the Free plan. Your leads, notes and call history stay.</p></details>
       <details><summary>Does the report go out by itself?</summary><p>The app prepares it and reminds the caller after 5 pm. The caller presses one button and sends it from their own WhatsApp.</p></details>
       <details><summary>We have more than 5 callers</summary><p>Take one Office plan for every 5 people.</p></details>
